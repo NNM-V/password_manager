@@ -17,6 +17,44 @@ string generate_string(const string &characters, const int length){
     return random_string;
 }
 
+void password_strength(const string &password){
+    string test = "ABCdef123";
+    string warning_str = "** Warning ** Password is not strong enough with following reason:\n";
+    bool lower = false;
+    bool upper = false;
+    bool digit = false;
+    bool symbol = false;
+    for(char c : test){
+        if(islower(c)){
+            lower = true;
+        }
+        if(isupper(c)){
+            upper = true;
+        }
+        if(isdigit(c)){
+            digit = true;
+        }
+        if(c == '!' || c == '@' || c == '$' || c == '%' || c == '^' || c == '&' || c == '*'){
+            symbol = true;
+        }
+    }
+
+    if(lower == false){
+        warning_str += "No lower case letters\n";
+    }
+    if(upper == false){
+        warning_str += "No upper case letters\n";
+    }
+    if(digit == false){
+        warning_str += "No digits\n";
+    }
+    if(symbol == false){
+        warning_str += "No symbols";
+    }
+
+    cout<<warning_str<<endl;
+}
+
 int main(){
     string len_input;
     int len = 0;
@@ -87,7 +125,9 @@ int main(){
         }
     }while(special_input.empty());
 
-    cout<<generate_string(characters, len)<<endl;
+    const string password = generate_string(characters, len);
+    cout<<password<<endl;
+    password_strength(password);
 
     return 0;
 }
