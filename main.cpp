@@ -3,9 +3,7 @@
 
 using namespace std;
 
-string generate_string(int length){
-    string characters = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz!#$%&";;
-   
+string generate_string(const string characters, const int length){
     random_device seed_gen;
     uint32_t seed = seed_gen();
     mt19937 engine(seed);
@@ -20,13 +18,71 @@ string generate_string(int length){
 }
 
 int main(){
-    int input=0;
-    cout << "Input the length of the password between 1-100: "<<endl;
-    while(!(cin>>input) || (input<0 || input>100)){
-            cout<<"invalid input"<<endl;
-            cin.clear();
-            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    string len_input;
+    int len = 0;
+    do{
+        cout << "Input the length of the password between 1-99: "<<endl;
+        getline(cin, len_input);
+        try{
+            len = stoi(len_input);
+            cout<<"Length of password: "<<len<<endl;
+        }catch(...){
+            cout<<"invalid input."<<endl;
+            len = 0;
         }
-    cout<<generate_string(input)<<endl;
+    }while(len_input.empty() || (len <= 0 || len > 99) );
+    
+    string characters="";
+    string lower_input="";
+    do{
+        cout<<"Use capital letter?:"<<endl;
+        getline(cin, lower_input);
+        if(lower_input == "Y" || lower_input == "y"){
+            characters+="abcdefghijklmnopqrstuvwxyz";
+            break;
+        }else if(lower_input == "N" || lower_input == "n"){
+            break;
+        }
+    }while(lower_input.empty());
+
+    string upper_input="";
+     do{
+        cout<<"Use Upper case?:"<<endl;
+        getline(cin, upper_input);
+        if(upper_input == "Y" || upper_input == "y"){
+            characters += "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+            break;
+        }else if(upper_input == "N" || upper_input == "n"){
+            break;
+        }
+    }while(upper_input.empty());
+
+
+     string num_input="";
+     do{
+        cout<<"Use number?:"<<endl;
+        getline(cin, num_input);
+        if(num_input == "Y" || num_input == "y"){
+            characters += "0123456789";
+            break;
+        }else if(num_input == "N" || num_input == "n"){
+            break;
+        }
+    }while(num_input.empty());
+
+    string special_input="";
+    do{
+        cout<<"Use special character?:"<<endl;
+        getline(cin, special_input);
+        if(special_input == "Y" || special_input == "y"){
+            characters+="!#$%&'()*+,-./:;<=>?@[]^_`{|}~\"";
+            break;
+        }else if(special_input == "N" || special_input == "n"){
+            break;
+        }
+    }while(special_input.empty());
+
+    cout<<generate_string(characters, len)<<endl;
+
     return 0;
 }
