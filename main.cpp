@@ -3,7 +3,7 @@
 
 using namespace std;
 
-string generate_string(const string characters, const int length){
+string generate_string(const string &characters, const int length){
     random_device seed_gen;
     uint32_t seed = seed_gen();
     mt19937 engine(seed);
@@ -32,26 +32,28 @@ int main(){
         }
     }while(len_input.empty() || (len <= 0 || len > 99) );
     
-    string characters = "";
+    string characters;
 
-    string lower_input = "";
+    string lower_input;
+    const string lower_str = "abcdefghijklmnopqrstuvwxyz";
     do{
         cout<<"Use lower case?:"<<endl;
         getline(cin, lower_input);
         if(lower_input == "Y" || lower_input == "y"){
-            characters+="abcdefghijklmnopqrstuvwxyz";
+            characters += lower_str;
             break;
         }else if(lower_input == "N" || lower_input == "n"){
             break;
         }
     }while(lower_input.empty());
 
-    string upper_input = "";
+    string upper_input;
+    const string upper_str = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
      do{
         cout<<"Use upper case?:"<<endl;
         getline(cin, upper_input);
         if(upper_input == "Y" || upper_input == "y"){
-            characters += "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+            characters += upper_str;
             break;
         }else if(upper_input == "N" || upper_input == "n"){
             break;
@@ -59,24 +61,26 @@ int main(){
     }while(upper_input.empty());
 
 
-     string num_input = "";
+    string num_input;
+    const string num_str = "0123456789";
      do{
         cout<<"Use number?:"<<endl;
         getline(cin, num_input);
         if(num_input == "Y" || num_input == "y"){
-            characters += "0123456789";
+            characters += num_str;
             break;
         }else if(num_input == "N" || num_input == "n"){
             break;
         }
     }while(num_input.empty());
 
-    string special_input = "";
+    string special_input;
+    const string special_str = "!@#$%^&*";
     do{
         cout<<"Use special character?:"<<endl;
         getline(cin, special_input);
         if(special_input == "Y" || special_input == "y"){
-            characters += "!#$%&'()*+,-./:;<=>?@[]^_`{|}~\"";
+            characters += special_str;
             break;
         }else if(special_input == "N" || special_input == "n"){
             break;
