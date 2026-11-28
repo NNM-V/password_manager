@@ -32,10 +32,11 @@ int main(){
         }
     }while(len_input.empty() || (len <= 0 || len > 99) );
     
-    string characters="";
-    string lower_input="";
+    string characters = "";
+
+    string lower_input = "";
     do{
-        cout<<"Use capital letter?:"<<endl;
+        cout<<"Use lower case?:"<<endl;
         getline(cin, lower_input);
         if(lower_input == "Y" || lower_input == "y"){
             characters+="abcdefghijklmnopqrstuvwxyz";
@@ -45,9 +46,9 @@ int main(){
         }
     }while(lower_input.empty());
 
-    string upper_input="";
+    string upper_input = "";
      do{
-        cout<<"Use Upper case?:"<<endl;
+        cout<<"Use upper case?:"<<endl;
         getline(cin, upper_input);
         if(upper_input == "Y" || upper_input == "y"){
             characters += "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
@@ -58,7 +59,7 @@ int main(){
     }while(upper_input.empty());
 
 
-     string num_input="";
+     string num_input = "";
      do{
         cout<<"Use number?:"<<endl;
         getline(cin, num_input);
@@ -70,12 +71,12 @@ int main(){
         }
     }while(num_input.empty());
 
-    string special_input="";
+    string special_input = "";
     do{
         cout<<"Use special character?:"<<endl;
         getline(cin, special_input);
         if(special_input == "Y" || special_input == "y"){
-            characters+="!#$%&'()*+,-./:;<=>?@[]^_`{|}~\"";
+            characters += "!#$%&'()*+,-./:;<=>?@[]^_`{|}~\"";
             break;
         }else if(special_input == "N" || special_input == "n"){
             break;
