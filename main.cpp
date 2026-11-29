@@ -3,12 +3,8 @@
 
 using namespace std;
 
-string generate_string(const string &characters, const int length){
-    random_device seed_gen;
-    uint32_t seed = seed_gen();
-    mt19937 engine(seed);
-    uniform_int_distribution<> dist(0, characters.size()-1);
-
+string generate_password(const string &characters, const int length, mt19937 engine){
+    uniform_int_distribution<> dist(0, characters.size() - 1);
     string random_string;
     for (size_t i = 0; i < length; ++i) {
         random_string += characters[dist(engine)];
@@ -102,7 +98,9 @@ int main(){
         }
     }
 
-    const string password = generate_string(characters, len);
+    random_device seed_gen;
+    mt19937 engine(seed_gen());
+    const string password = generate_password(characters, len, engine);
     cout<<password<<endl;
     password_strength(password);
 
