@@ -14,7 +14,6 @@ string generate_password(const string &characters, const int length, mt19937 eng
 }
 
 void password_strength(const string &password){
-    string warning_str = "** Warning ** Password is not strong enough with following reason:\n";
     bool lower = false;
     bool upper = false;
     bool digit = false;
@@ -34,20 +33,26 @@ void password_strength(const string &password){
         }
     }
 
-    if(lower == false){
-        warning_str += "No lower case letters\n";
+    string warning_str;
+    
+    if(lower == false || upper == false || digit == false || symbol == false){
+        string warning_str = "** Warning ** Password is not strong enough with following reason:\n";
+        if(lower == false){
+            warning_str += "No lower case letters\n";
+        }
+        if(upper == false){
+            warning_str += "No upper case letters\n";
+            }
+        if(digit == false){
+            warning_str += "No digits\n";
+        }
+        if(symbol == false){
+            warning_str += "No symbols";
+        }
+        cout<<warning_str<<endl;
+    }else{
+        return;
     }
-    if(upper == false){
-        warning_str += "No upper case letters\n";
-    }
-    if(digit == false){
-        warning_str += "No digits\n";
-    }
-    if(symbol == false){
-        warning_str += "No symbols";
-    }
-
-    cout<<warning_str<<endl;
 }
 
 string user_input(const string &message, const string &str){
