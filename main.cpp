@@ -13,7 +13,7 @@ string generate_password(const string &characters, const int length, mt19937 eng
     return random_string;
 }
 
-void password_strength(const string &password){
+void check_strength(const string &password){
     bool lower = false;
     bool upper = false;
     bool digit = false;
@@ -123,7 +123,7 @@ int main(){
     mt19937 engine(seed_gen());
     const string password = generate_password(characters, len, engine);
     cout<<password<<endl;
-    password_strength(password);
+    check_strength(password);
 
     return 0;
 }
