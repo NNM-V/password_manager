@@ -14,12 +14,11 @@ string generate_password(const string &characters, const int length, mt19937 eng
 }
 
 void password_strength(const string &password){
-    string test = "ABC123";
     bool lower = false;
     bool upper = false;
     bool digit = false;
     bool symbol = false;
-    for(char c : test){
+    for(char c : password){
         if(islower(c)){
             lower = true;
         }
@@ -36,7 +35,8 @@ void password_strength(const string &password){
 
     string weakness_str;
     int weakness_num = 0;
-    if(lower == false || upper == false || digit == false || symbol == false){
+    int password_len = password.length();
+    if((password_len <= 15) || (lower == false || upper == false || digit == false || symbol == false)){
         if(lower == false){
             weakness_str += "No lower case letters\n";
             weakness_num += 1;
@@ -53,13 +53,17 @@ void password_strength(const string &password){
             weakness_str += "No symbols\n";
             weakness_num += 1;
         }
+        if(password_len <= 15){
+            weakness_str += "Password is recommended to be longer than 15 characters\n";
+            weakness_num += 1;
+        }
 
-        if(weakness_num >= 2){
+        if(weakness_num >= 3){
             cout<<"** !!Warning!! ** Please change your password immediatly."<<endl;
             cout<<"The password is too weak with the following reason:\n"<<endl;
             cout<<weakness_str<<endl;
         }else{
-            cout<<"** Caution ** The password is not strong enough with the following reason:\n"<<endl;
+            cout<<"** Caution ** The password is not strong enough with following reason:\n"<<endl;
             cout<<weakness_str<<endl;
         }
     }else{
