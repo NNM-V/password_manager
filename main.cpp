@@ -77,7 +77,7 @@ int main(){
     string len_input;
     int len = 0;
     do{
-        cout << "Input the length of the password between 1-99: "<<endl;
+        cout << "Input the length of the password between 4-40: "<<endl;
         getline(cin, len_input);
         try{
             len = stoi(len_input);
@@ -86,7 +86,7 @@ int main(){
             cout<<"invalid input."<<endl;
             len = 0;
         }
-    }while(len_input.empty() || (len <= 0 || len > 99) );
+    }while(len_input.empty() || (len < 4 || len > 40) );
     
     string characters;
     while (true)
