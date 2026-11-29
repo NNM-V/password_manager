@@ -18,13 +18,12 @@ string generate_string(const string &characters, const int length){
 }
 
 void password_strength(const string &password){
-    string test = "ABCdef123";
     string warning_str = "** Warning ** Password is not strong enough with following reason:\n";
     bool lower = false;
     bool upper = false;
     bool digit = false;
     bool symbol = false;
-    for(char c : test){
+    for(char c : password){
         if(islower(c)){
             lower = true;
         }
@@ -55,6 +54,25 @@ void password_strength(const string &password){
     cout<<warning_str<<endl;
 }
 
+string user_input(const string &message, const string &str){
+    string characters;
+    string input;
+    do{
+        cout<<message<<endl;
+        getline(cin, input);
+        if(input == "Y" || input == "y"){
+            characters = str;
+            break;
+        }else if(input == "N" || input == "n"){
+            break;
+        }else{
+            cout<<"invalid input."<<endl;
+        }
+    }while(input.empty() || input != "Y" && input != "y" && input != "N" && input != "n");
+
+    return characters;
+}
+
 int main(){
     string len_input;
     int len = 0;
@@ -71,59 +89,18 @@ int main(){
     }while(len_input.empty() || (len <= 0 || len > 99) );
     
     string characters;
-
-    string lower_input;
-    const string lower_str = "abcdefghijklmnopqrstuvwxyz";
-    do{
-        cout<<"Use lower case?:"<<endl;
-        getline(cin, lower_input);
-        if(lower_input == "Y" || lower_input == "y"){
-            characters += lower_str;
-            break;
-        }else if(lower_input == "N" || lower_input == "n"){
-            break;
-        }
-    }while(lower_input.empty());
-
-    string upper_input;
-    const string upper_str = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-     do{
-        cout<<"Use upper case?:"<<endl;
-        getline(cin, upper_input);
-        if(upper_input == "Y" || upper_input == "y"){
-            characters += upper_str;
-            break;
-        }else if(upper_input == "N" || upper_input == "n"){
+    while (true)
+    {
+        characters += user_input("Use lower case? (Y/N):", "abcdefghijklmnopqrstuvwxyz");
+        characters += user_input("Use upper case? (Y/N):", "ABCDEFGHIJKLMNOPQRSTUVWXYZ");
+        characters += user_input("Use number? (Y/N):", "0123456789");
+        characters += user_input("Use special character? (Y/N):", "!@#$%^&*");
+        if(characters.empty()){
+            cout<<"Unable to generate password. Choose at least one character"<<endl;
+        }else{
             break;
         }
-    }while(upper_input.empty());
-
-
-    string num_input;
-    const string num_str = "0123456789";
-     do{
-        cout<<"Use number?:"<<endl;
-        getline(cin, num_input);
-        if(num_input == "Y" || num_input == "y"){
-            characters += num_str;
-            break;
-        }else if(num_input == "N" || num_input == "n"){
-            break;
-        }
-    }while(num_input.empty());
-
-    string special_input;
-    const string special_str = "!@#$%^&*";
-    do{
-        cout<<"Use special character?:"<<endl;
-        getline(cin, special_input);
-        if(special_input == "Y" || special_input == "y"){
-            characters += special_str;
-            break;
-        }else if(special_input == "N" || special_input == "n"){
-            break;
-        }
-    }while(special_input.empty());
+    }
 
     const string password = generate_string(characters, len);
     cout<<password<<endl;
