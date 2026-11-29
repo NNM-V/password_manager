@@ -3,12 +3,8 @@
 
 using namespace std;
 
-string generate_string(const string characters, const int length){
-    random_device seed_gen;
-    uint32_t seed = seed_gen();
-    mt19937 engine(seed);
-    uniform_int_distribution<> dist(0, characters.size()-1);
-
+string generate_password(const string &characters, const int length, mt19937 engine){
+    uniform_int_distribution<> dist(0, characters.size() - 1);
     string random_string;
     for (size_t i = 0; i < length; ++i) {
         random_string += characters[dist(engine)];
@@ -17,72 +13,119 @@ string generate_string(const string characters, const int length){
     return random_string;
 }
 
+void check_strength(const string &password){
+    bool lower = false;
+    bool upper = false;
+    bool digit = false;
+    bool symbol = false;
+    for(char c : password){
+        if(islower(c)){
+            lower = true;
+        }
+        if(isupper(c)){
+            upper = true;
+        }
+        if(isdigit(c)){
+            digit = true;
+        }
+        if(c == '!' || c == '@' || c == '$' || c == '%' || c == '^' || c == '&' || c == '*'){
+            symbol = true;
+        }
+    }
+
+    string weakness_str;
+    int weakness_num = 0;
+    int password_len = password.length();
+    if((password_len <= 15) || (lower == false || upper == false || digit == false || symbol == false)){
+        if(lower == false){
+            weakness_str += "・No lower case letters\n";
+            weakness_num += 1;
+        }
+        if(upper == false){
+            weakness_str += "・No upper case letters\n";
+            weakness_num += 1;
+        }
+        if(digit == false){
+            weakness_str += "・No digits\n";
+            weakness_num += 1;
+        }
+        if(symbol == false){
+            weakness_str += "・No symbols\n";
+            weakness_num += 1;
+        }
+        if(password_len < 15){
+            weakness_str += "・Password is recommended to be longer than 15 characters\n";
+            weakness_num += 1;
+        }
+
+        if(weakness_num >= 3){
+            cout << "** !!Warning!! ** The password is too weak with the following reason:\n" << endl;
+            cout << weakness_str << endl;
+            cout << "Please change your password immediately\n" << endl;
+        }else{
+            cout << "** Caution ** The password is not strong enough with following reason:\n" << endl;
+            cout << weakness_str << endl;
+        }
+    }else{
+        return;
+    }
+}
+
+string user_input(const string &message, const string &str){
+    string characters;
+    string input;
+    do{
+        cout << message << endl;
+        getline(cin, input);
+        if(input == "Y" || input == "y"){
+            characters = str;
+            break;
+        }else if(input == "N" || input == "n"){
+            break;
+        }else{
+            cout << "invalid input." << endl;
+        }
+    }while(input.empty() || input != "Y" && input != "y" && input != "N" && input != "n");
+
+    return characters;
+}
+
 int main(){
     string len_input;
     int len = 0;
     do{
-        cout << "Input the length of the password between 1-99: "<<endl;
+        cout << "Input the length of the password between 4-40: "<<endl;
         getline(cin, len_input);
         try{
             len = stoi(len_input);
-            cout<<"Length of password: "<<len<<endl;
+            cout << "Length of password: " << len << endl;
         }catch(...){
-            cout<<"invalid input."<<endl;
+            cout << "invalid input." << endl;
             len = 0;
         }
-    }while(len_input.empty() || (len <= 0 || len > 99) );
+    }while(len_input.empty() || (len < 4 || len > 40) );
     
-    string characters="";
-    string lower_input="";
-    do{
-        cout<<"Use capital letter?:"<<endl;
-        getline(cin, lower_input);
-        if(lower_input == "Y" || lower_input == "y"){
-            characters+="abcdefghijklmnopqrstuvwxyz";
-            break;
-        }else if(lower_input == "N" || lower_input == "n"){
-            break;
-        }
-    }while(lower_input.empty());
-
-    string upper_input="";
-     do{
-        cout<<"Use Upper case?:"<<endl;
-        getline(cin, upper_input);
-        if(upper_input == "Y" || upper_input == "y"){
-            characters += "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-            break;
-        }else if(upper_input == "N" || upper_input == "n"){
+    string characters;
+    while (true)
+    {
+        characters += user_input("Use lower case? (Y/N):", "abcdefghijklmnopqrstuvwxyz");
+        characters += user_input("Use upper case? (Y/N):", "ABCDEFGHIJKLMNOPQRSTUVWXYZ");
+        characters += user_input("Use number? (Y/N):", "0123456789");
+        characters += user_input("Use special character? (Y/N):", "!@#$%^&*");
+        if(characters.empty()){
+            cout << "Unable to generate password. Choose at least one character" << endl;
+        }else{
             break;
         }
-    }while(upper_input.empty());
+    }
 
-
-     string num_input="";
-     do{
-        cout<<"Use number?:"<<endl;
-        getline(cin, num_input);
-        if(num_input == "Y" || num_input == "y"){
-            characters += "0123456789";
-            break;
-        }else if(num_input == "N" || num_input == "n"){
-            break;
-        }
-    }while(num_input.empty());
-
-    string special_input="";
-    do{
-        cout<<"Use special character?:"<<endl;
-        getline(cin, special_input);
-        if(special_input == "Y" || special_input == "y"){
-            characters+="!#$%&'()*+,-./:;<=>?@[]^_`{|}~\"";
-            break;
-        }else if(special_input == "N" || special_input == "n"){
-            break;
-        }
-    }while(special_input.empty());
-
-    cout<<generate_string(characters, len)<<endl;
+    random_device seed_gen;
+    mt19937 engine(seed_gen());
+    const string password = generate_password(characters, len, engine);
+    cout << "\n" << "==== Password generated!! ====\n" << endl;
+    cout << password << "\n" << endl;
+    cout << "===============================\n" << endl;
+    check_strength(password);
 
     return 0;
 }
