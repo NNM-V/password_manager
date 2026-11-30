@@ -102,14 +102,6 @@ int string_to_int(const string & input){
     int num;
     try{
         num = stoi(input);
-        if(num == 1){
-            cout << "1. Single generation" << endl;
-        }else if(num == 2){
-            cout << "2. Multiple generation" << endl;
-        }else{
-            num = 0;
-            cout << "invalid input." << endl;
-        }
     }catch(...){
         num = 0;
         cout << "invalid input." << endl;
@@ -118,23 +110,23 @@ int string_to_int(const string & input){
     return num;
 }
 
-string user_input(const string &message, const string &str){
-    string characters;
+bool character_usage_input(const string &message){
     string input;
+    bool character_usage = false;
     do{
         cout << message << endl;
         getline(cin, input);
         if(input == "Y" || input == "y"){
-            characters = str;
+            character_usage = true;
             break;
         }else if(input == "N" || input == "n"){
-            break;
+            character_usage = false;
         }else{
             cout << "invalid input." << endl;
         }
     }while(input.empty() || input != "Y" && input != "y" && input != "N" && input != "n");
 
-    return characters;
+    return character_usage;
 }
 
 int main(){
@@ -160,25 +152,39 @@ int main(){
     int len = 0;
     do{
         cout << "Input the length of the password between 4-40: "<<endl;
-        getline(cin, len_input);
-        try{
-            len = stoi(len_input);
-            cout << "Length of password: " << len << endl;
-        }catch(...){
-            cout << "invalid input." << endl;
-            len = 0;
-        }
+        len_input = input_alpha_check();
+        len = string_to_int(len_input);
     }while(len_input.empty() || (len < 4 || len > 40) );
     
+    cout << "Length of password: " << len << endl;
+
     string characters;
+    const string lower_case = "abcdefghijklmnopqrstuvwxyz";
+    const string upper_case = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    const string digits = "0123456789";
+    const string special_char = "!@#$%^&*";
     while (true)
     {
-        characters += user_input("Use lower case? (Y/N):", "abcdefghijklmnopqrstuvwxyz");
-        characters += user_input("Use upper case? (Y/N):", "ABCDEFGHIJKLMNOPQRSTUVWXYZ");
-        characters += user_input("Use number? (Y/N):", "0123456789");
-        characters += user_input("Use special character? (Y/N):", "!@#$%^&*");
+        if(character_usage_input("Use lower case? (Y/N):") == true){
+            characters += lower_case;
+        }
+
+        if(character_usage_input("Use upper case? (Y/N):") == true){
+            characters += upper_case;
+        }
+
+        if(character_usage_input("Use number? (Y/N):") == true){
+            characters += digits;
+        }
+
+        if(character_usage_input("Use special character? (Y/N):") == true){
+            characters += special_char;
+        }
+
         if(characters.empty()){
             cout << "Unable to generate password. Choose at least one character" << endl;
+            characters.clear();
+            continue;
         }else{
             break;
         }
@@ -195,20 +201,11 @@ int main(){
         check_strength(password);
     }else if(generator_num == 2){
         string passwords_input;
-        int passwords_num;
+        int passwords_num = 0;
         do{
             cout << "Input the number of passwords to generate between 1-10: "<<endl;
-            getline(cin, passwords_input);
-            generator_input.erase(remove_if(passwords_input.begin(), passwords_input.end(), [](char c) { 
-            return isalpha(c); 
-        }), passwords_input.end());
-            try{
-                passwords_num = stoi(passwords_input);
-                cout << "Generating " << passwords_num << " passwords..." << endl;
-            }catch(...){
-                cout << "invalid input." << endl;
-                passwords_num = 0;
-            }
+            passwords_input = input_alpha_check();
+            passwords_num = string_to_int(passwords_input);
         }while(passwords_input.empty() || (passwords_num <= 0 || passwords_num > 10) );
 
         vector<string> passwords = generate_multi_password(characters, len, engine, passwords_num);
