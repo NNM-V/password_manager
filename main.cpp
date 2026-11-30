@@ -88,6 +88,36 @@ void check_strength(const string &password){
     }
 }
 
+string input_alpha_check(){
+    string input;
+    getline(cin, input);
+
+    auto is_alpha = remove_if(input.begin(), input.end(), [](char c) {return isalpha(c);});
+    input.erase(is_alpha, input.end());
+    
+    return input;
+}
+
+int string_to_int(const string & input){
+    int num;
+    try{
+        num = stoi(input);
+        if(num == 1){
+            cout << "1. Single generation" << endl;
+        }else if(num == 2){
+            cout << "2. Multiple generation" << endl;
+        }else{
+            num = 0;
+            cout << "invalid input." << endl;
+        }
+    }catch(...){
+        num = 0;
+        cout << "invalid input." << endl;
+    }
+
+    return num;
+}
+
 string user_input(const string &message, const string &str){
     string characters;
     string input;
@@ -113,29 +143,18 @@ int main(){
      do{
         cout << "Choose the generating option by typing in the number: " << endl;
         cout << "1. Single generation" << "\n" << "2. Multiple generation" << endl;
-        getline(cin, generator_input);
-
-        generator_input.erase(remove_if(generator_input.begin(), generator_input.end(), [](char c) { 
-            return isalpha(c); 
-        }), generator_input.end());
-
-        cout << generator_input << endl;
-
-        try{
-            generator_num = stoi(generator_input);
-            if(generator_num == 1){
-                cout << "1. Single generation" << endl;
-            }else if(generator_num == 2){
-                cout << "2. Multiple generation" << endl;
-            }else{
-                generator_num = 0;
-                cout << "invalid input." << endl;
-            }
-        }catch(...){
-            generator_num = 0;
-            cout << "invalid input." << endl;
-        }
+        generator_input = input_alpha_check();
+        generator_num = string_to_int(generator_input);
     }while(generator_input.empty() || generator_num == 0);
+
+    if(generator_num == 1){
+            cout << "1. Single generation" << endl;
+    }else if(generator_num == 2){
+            cout << "2. Multiple generation" << endl;
+    }else{
+        generator_num = 0;
+        cout << "invalid input." << endl;
+    }
 
     string len_input;
     int len = 0;
@@ -180,7 +199,7 @@ int main(){
         do{
             cout << "Input the number of passwords to generate between 1-10: "<<endl;
             getline(cin, passwords_input);
-             generator_input.erase(remove_if(passwords_input.begin(), passwords_input.end(), [](char c) { 
+            generator_input.erase(remove_if(passwords_input.begin(), passwords_input.end(), [](char c) { 
             return isalpha(c); 
         }), passwords_input.end());
             try{
