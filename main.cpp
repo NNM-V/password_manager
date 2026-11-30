@@ -7,12 +7,12 @@ using namespace std;
 
 string generate_password(const string &characters, const int length, mt19937 engine){
     uniform_int_distribution<> dist(0, characters.size() - 1);
-    string random_string;
+    string password;
     for (size_t i = 0; i < length; ++i) {
-        random_string += characters[dist(engine)];
+        password += characters[dist(engine)];
     }
 
-    return random_string;
+    return password;
 }
 
 vector<string> generate_multi_password(const string &characters, const int length, mt19937 engine, const int passwords_num){
