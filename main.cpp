@@ -1,5 +1,7 @@
 #include <iostream>
 #include <random>
+#include <algorithm>
+# include <vector>
 
 using namespace std;
 
@@ -11,6 +13,21 @@ string generate_password(const string &characters, const int length, mt19937 eng
     }
 
     return random_string;
+}
+
+vector<string> generate_multi_password(const string &characters, const int length, mt19937 engine, const int passwords_num){
+    uniform_int_distribution<> dist(0, characters.size() - 1);
+    string random_string;
+    vector<string> passwords;
+    for(size_t i = 0; i < passwords_num; i++){
+        for(size_t i = 0; i < length; ++i){
+            random_string += characters[dist(engine)];
+        }
+        passwords.push_back(random_string);
+        random_string.clear();
+    }
+
+    return passwords;
 }
 
 void check_strength(const string &password){
@@ -59,7 +76,7 @@ void check_strength(const string &password){
         }
 
         if(weakness_num >= 3){
-            cout << "** !!Warning!! ** The password is too weak with the following reason:\n" << endl;
+            cout << "** !!Warning!! ** The password " << "\"" << password << "\"" << " is too weak with the following reason:\n" << endl;
             cout << weakness_str << endl;
             cout << "Please change your password immediately\n" << endl;
         }else{
@@ -91,6 +108,35 @@ string user_input(const string &message, const string &str){
 }
 
 int main(){
+    string generator_input;
+    int generator_num = 0;
+     do{
+        cout << "Choose the generating option by typing in the number: " << endl;
+        cout << "1. Single generation" << "\n" << "2. Multiple generation" << endl;
+        getline(cin, generator_input);
+
+        generator_input.erase(remove_if(generator_input.begin(), generator_input.end(), [](char c) { 
+            return isalpha(c); 
+        }), generator_input.end());
+
+        cout << generator_input << endl;
+
+        try{
+            generator_num = stoi(generator_input);
+            if(generator_num == 1){
+                cout << "1. Single generation" << endl;
+            }else if(generator_num == 2){
+                cout << "2. Multiple generation" << endl;
+            }else{
+                generator_num = 0;
+                cout << "invalid input." << endl;
+            }
+        }catch(...){
+            generator_num = 0;
+            cout << "invalid input." << endl;
+        }
+    }while(generator_input.empty() || generator_num == 0);
+
     string len_input;
     int len = 0;
     do{
@@ -121,11 +167,42 @@ int main(){
 
     random_device seed_gen;
     mt19937 engine(seed_gen());
-    const string password = generate_password(characters, len, engine);
-    cout << "\n" << "==== Password generated!! ====\n" << endl;
-    cout << password << "\n" << endl;
-    cout << "===============================\n" << endl;
-    check_strength(password);
+    
+    if(generator_num == 1){
+        const string password = generate_password(characters, len, engine);
+        cout << "\n" << "==== Password generated!! ====\n" << endl;
+        cout << password << "\n" << endl;
+        cout << "===============================\n" << endl;
+        check_strength(password);
+    }else if(generator_num == 2){
+        string passwords_input;
+        int passwords_num;
+        do{
+            cout << "Input the number of passwords to generate between 1-10: "<<endl;
+            getline(cin, passwords_input);
+             generator_input.erase(remove_if(passwords_input.begin(), passwords_input.end(), [](char c) { 
+            return isalpha(c); 
+        }), passwords_input.end());
+            try{
+                passwords_num = stoi(passwords_input);
+                cout << "Generating " << passwords_num << " passwords..." << endl;
+            }catch(...){
+                cout << "invalid input." << endl;
+                passwords_num = 0;
+            }
+        }while(passwords_input.empty() || (passwords_num <= 0 || passwords_num > 10) );
+
+        vector<string> passwords = generate_multi_password(characters, len, engine, passwords_num);
+        cout << "\n" << "==== Password generated!! ====\n" << endl;
+        for(auto password : passwords){
+            cout << password << "\n" << endl;
+        }
+        cout << "===============================\n" << endl;
+        for(auto password : passwords){
+            check_strength(password);
+        }
+    }
+   
 
     return 0;
 }
