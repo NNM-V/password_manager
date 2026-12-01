@@ -1,7 +1,7 @@
 #include <iostream>
 #include <random>
 #include <algorithm>
-# include <vector>
+#include <vector>
 
 using namespace std;
 
@@ -88,17 +88,13 @@ void check_strength(const string &password){
     }
 }
 
-string input_alpha_check(){
+pair<string, int> input_to_int(){
     string input;
     getline(cin, input);
 
     auto is_alpha = remove_if(input.begin(), input.end(), [](char c) {return isalpha(c);});
     input.erase(is_alpha, input.end());
     
-    return input;
-}
-
-int string_to_int(const string & input){
     int num;
     try{
         num = stoi(input);
@@ -107,10 +103,10 @@ int string_to_int(const string & input){
         cout << "invalid input." << endl;
     }
 
-    return num;
+    return {input, num};
 }
 
-bool character_usage_input(const string &message){
+bool ask_character_usage(const string &message){
     string input;
     bool character_usage = false;
     do{
@@ -135,14 +131,15 @@ int main(){
      do{
         cout << "Choose the generating option by typing in the number: " << endl;
         cout << "1. Single generation" << "\n" << "2. Multiple generation" << endl;
-        generator_input = input_alpha_check();
-        generator_num = string_to_int(generator_input);
+        auto [input, input_to_num] = input_to_int();
+        generator_input = input;
+        generator_num = input_to_num;
     }while(generator_input.empty() || generator_num == 0);
 
     if(generator_num == 1){
-            cout << "1. Single generation" << endl;
+        cout << "1. Single generation" << endl;
     }else if(generator_num == 2){
-            cout << "2. Multiple generation" << endl;
+        cout << "2. Multiple generation" << endl;
     }else{
         generator_num = 0;
         cout << "invalid input." << endl;
@@ -152,8 +149,9 @@ int main(){
     int len = 0;
     do{
         cout << "Input the length of the password between 4-40: "<<endl;
-        len_input = input_alpha_check();
-        len = string_to_int(len_input);
+        auto [input, input_to_num] = input_to_int();
+        len_input = input;
+        len = input_to_num;
     }while(len_input.empty() || (len < 4 || len > 40) );
     
     cout << "Length of password: " << len << endl;
@@ -165,19 +163,19 @@ int main(){
     const string special_char = "!@#$%^&*";
     while (true)
     {
-        if(character_usage_input("Use lower case? (Y/N):") == true){
+        if(ask_character_usage("Use lower case? (Y/N):") == true){
             characters += lower_case;
         }
 
-        if(character_usage_input("Use upper case? (Y/N):") == true){
+        if(ask_character_usage("Use upper case? (Y/N):") == true){
             characters += upper_case;
         }
 
-        if(character_usage_input("Use number? (Y/N):") == true){
+        if(ask_character_usage("Use number? (Y/N):") == true){
             characters += digits;
         }
 
-        if(character_usage_input("Use special character? (Y/N):") == true){
+        if(ask_character_usage("Use special character? (Y/N):") == true){
             characters += special_char;
         }
 
@@ -204,8 +202,9 @@ int main(){
         int passwords_num = 0;
         do{
             cout << "Input the number of passwords to generate between 1-10: "<<endl;
-            passwords_input = input_alpha_check();
-            passwords_num = string_to_int(passwords_input);
+            auto [input, input_to_num] = input_to_int();
+            passwords_input = input;
+            passwords_num = input_to_num;
         }while(passwords_input.empty() || (passwords_num <= 0 || passwords_num > 10) );
 
         vector<string> passwords = generate_multi_password(characters, len, engine, passwords_num);
@@ -218,7 +217,6 @@ int main(){
             check_strength(password);
         }
     }
-   
 
     return 0;
 }
