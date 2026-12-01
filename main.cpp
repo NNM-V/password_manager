@@ -68,37 +68,37 @@ void check_strength(const string &password){
     // Add weakness level if each character atype is not used
     // Criteria for the length of password is based on National Institude of Standards and Technology
     string weakness_str;
-    int weakness_num = 0;
+    int weakness_level = 0;
     int password_len = password.length();
     if((password_len <= 15) || (lower == false || upper == false || digit == false || symbol == false)){
         // Check if the lower case is not used
         if(lower == false){
             weakness_str += "・No lower case letters\n";
-            weakness_num += 1;
+            weakness_level += 1;
         }
         // Check if the upper case is not used
         if(upper == false){
             weakness_str += "・No upper case letters\n";
-            weakness_num += 1;
+            weakness_level += 1;
         }
         // Check if the digits are not used
         if(digit == false){
             weakness_str += "・No digits\n";
-            weakness_num += 1;
+            weakness_level += 1;
         }
         // Check if the special case is not used
         if(symbol == false){
             weakness_str += "・No symbols\n";
-            weakness_num += 1;
+            weakness_level += 1;
         }
         // Check if the password legth is longer than 15 characters
         if(password_len < 15){
             weakness_str += "・Password is recommended to be longer than 15 characters\n";
-            weakness_num += 1;
+            weakness_level += 1;
         }
         
         // Change message depending on weakness level
-        if(weakness_num >= 3){
+        if(weakness_level >= 3){
             // Output Warning if weakness level is 3 or above
             cout << "** !!Warning!! ** The password " << "\"" << password << "\"" << " is too weak with the following reason:\n" << endl;
             cout << weakness_str << endl;
@@ -184,19 +184,19 @@ int main(){
     }
 
     // Get user input to decide the length of the password
-    string len_input;
-    int len = 0;
+    string length_input;
+    int lenght = 0;
     // Repeat while the user input is empty or while the input is out of range
     do{
         cout << "Input the length of the password between 4-40: "<<endl;
         //Get user input and convert input to string
         auto [input, input_to_num] = input_to_int();
-        len_input = input;
-        len = input_to_num;
-    }while(len_input.empty() || (len < 4 || len > 40) );
+        length_input = input;
+        lenght = input_to_num;
+    }while(length_input.empty() || (lenght < 4 || lenght > 40) );
     
     // Output string based on selected length
-    cout << "Length of password: " << len << endl;
+    cout << "Length of password: " << lenght << endl;
 
     // Get user input to decide which type of characters to use in password generation
     string characters;
@@ -216,7 +216,7 @@ int main(){
             characters += upper_case;
         }
         // Ask if user wants to use digits
-        if(ask_character_usage("Use number? (Y/N):") == true){
+        if(ask_character_usage("Use digits? (Y/N):") == true){
             characters += digits;
         }
         // Ask if user wants to use special character
@@ -241,7 +241,7 @@ int main(){
     // Generate check the strength of password based on generating option
     if(generator_num == 1){
         // Generate single password
-        const string password = generate_password(characters, len, engine);
+        const string password = generate_password(characters, lenght, engine);
 
         // Output password
         cout << "\n" << "==== Password generated!! ====\n" << endl;
@@ -264,7 +264,7 @@ int main(){
         }while(passwords_input.empty() || (passwords_num <= 0 || passwords_num > 10) );
 
         // Generate multiple password
-        vector<string> passwords = generate_multi_password(characters, len, engine, passwords_num);
+        vector<string> passwords = generate_multi_password(characters, lenght, engine, passwords_num);
 
         // Output password
         cout << "\n" << "==== Password generated!! ====\n" << endl;
