@@ -64,13 +64,10 @@ void check_strength(const string &password){
         }
     }
 
-    // Output message if length of password is shorter than 15 character or any of the character type is not used
-    // Add weakness level if each character atype is not used
-    // Criteria for the length of password is based on National Institude of Standards and Technology
+    // Add weakness level if each character type is not used
     string weakness_str;
     int weakness_level = 0;
-    int password_len = password.length();
-    if((password_len <= 15) || (lower == false || upper == false || digit == false || symbol == false)){
+    if(lower == false || upper == false || digit == false || symbol == false){
         // Check if the lower case is not used
         if(lower == false){
             weakness_str += "・No lower case letters\n";
@@ -91,27 +88,69 @@ void check_strength(const string &password){
             weakness_str += "・No symbols\n";
             weakness_level += 1;
         }
-        // Check if the password legth is longer than 15 characters
-        if(password_len < 15){
-            weakness_str += "・Password is recommended to be longer than 15 characters\n";
-            weakness_level += 1;
+    }
+
+    // Change message depending on weakness level or length of password
+    // Output Warning if password length is under 15
+    // Criteria for the length of password is based on National Institude of Standards and Technology
+    int password_len = password.length();
+    if (password_len < 15){
+        cout << "** !!Warning!! ** The password " << "\"" << password << "\"" << " is too weak with the following reason:\n" << endl;
+        cout << "・Password is recommended to be longer than 15 characters" <<endl;
+        // Output string if weakness level is 1 or above
+        if(weakness_level >= 1){
+            cout << weakness_str << endl;
+            cout << "Please change your password immediately\n" << endl;
+        }else{
+            cout << "\n" << "Please change your password immediately\n" << endl;
         }
-        
-        // Change message depending on weakness level
+    }else{
         if(weakness_level >= 3){
             // Output Warning if weakness level is 3 or above
             cout << "** !!Warning!! ** The password " << "\"" << password << "\"" << " is too weak with the following reason:\n" << endl;
             cout << weakness_str << endl;
             cout << "Please change your password immediately\n" << endl;
-        }else{
-            // Output Caution if weakness level is lower than 3
-            cout << "** Caution ** The password is not strong enough with following reason:\n" << endl;
+        }else if(weakness_level >= 1 && weakness_level < 3){
+            // Output Caution if weakness level is more than 1 but lower than 3
+            cout << "** Caution ** The password "<< "\"" << password << "\"" << " is not strong enough with following reason:\n" << endl;
             cout << weakness_str << endl;
+        }else{
+            // Return nothing if weakness level is 0
+            return;
         }
-    }else{
-        // Return nothing if weakness level is 0
-        return;
     }
+    
+
+        /*
+        // Change message depending on weakness level or length of password
+        if (password_len < 15 || weakness_level >= 3){
+            cout << "** !!Warning!! ** The password " << "\"" << password << "\"" << " is too weak with the following reason:\n" << endl;
+
+            if(password_len < 15 && weakness_level >= 3){
+                // Output Warning if password length is under 15 and if weakness level is 3 or above
+                cout << length_warning <<endl;
+                cout << weakness_str << endl;
+            }else if(password_len < 15){
+                // Output Warning if password length is under 15
+                cout << length_warning << "\n" <<endl;
+            }else if(weakness_level >= 3){
+                // Output Warning if weakness level is 3 or above
+                cout << weakness_str << endl;
+            }
+
+            cout << "Please change your password immediately\n" << endl;
+        }else if(password_len >= 15 && (weakness_level >= 1 && weakness_level < 3)){
+            // Output Caution if weakness level is more than 1 but lower than 3
+            cout << "** Caution ** The password "<< "\"" << password << "\"" << " is not strong enough with following reason:\n" << endl;
+            cout << weakness_str << endl;
+        }else{
+            // Return nothing if weakness level is 0
+            return;
+        }
+    }
+        */
+
+    return;
 }
 
 pair<string, int> input_to_int(){
@@ -187,13 +226,14 @@ int main(){
     string length_input;
     int lenght = 0;
     // Repeat while the user input is empty or while the input is out of range
+    // Criteria for the length of password is based on National Institude of Standards and Technology
     do{
-        cout << "Input the length of the password between 4-40: "<<endl;
+        cout << "Input the length of the password between 8-65: "<<endl;
         //Get user input and convert input to string
         auto [input, input_to_num] = input_to_int();
         length_input = input;
         lenght = input_to_num;
-    }while(length_input.empty() || (lenght < 4 || lenght > 40) );
+    }while(length_input.empty() || (lenght < 8 || lenght > 65) );
     
     // Output string based on selected length
     cout << "Length of password: " << lenght << endl;
