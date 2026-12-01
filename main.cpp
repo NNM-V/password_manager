@@ -119,17 +119,17 @@ pair<string, int> input_to_int(){
     string input;
     getline(cin, input);
 
-    // Find alphabet from input and erase
-    auto is_alpha = remove_if(input.begin(), input.end(), [](char c) {return isalpha(c);});
-    input.erase(is_alpha, input.end());
+    // Find non-digit string from input and erase
+    auto is_digit = remove_if(input.begin(), input.end(), [](char c) {return !isdigit(c);});
+    input.erase(is_digit, input.end());
     
     // Convert string to int
     int num;
     try{
         num = stoi(input);
     }catch(...){
-        num = 0;
         cout << "invalid input." << endl;
+        num = 0;
     }
 
     return {input, num};
