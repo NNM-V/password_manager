@@ -163,10 +163,11 @@ int main(){
     cout << "*****************************" << endl;
     cout << "*** Password Generator ***" << endl;
     cout << "*****************************\n" << endl;
+
     // Get user input for single/multi password generation option
     string generator_input;
     int generator_num = 0;
-    // Repeat while the user input is empty or when value is 0
+    // Repeat while the user input is empty or when value is not 1 or 2
      do{
         cout << "Choose the generating option by typing in the number: " << endl;
         cout << "1. Single generation" << "\n" << "2. Multiple generation" << endl;
@@ -174,16 +175,16 @@ int main(){
         auto [input, input_to_num] = input_to_int();
         generator_input = input;
         generator_num = input_to_num;
-    }while(generator_input.empty() || generator_num == 0);
+        if(generator_num != 1 && generator_num != 2){
+            cout << "invalid input." << endl;
+        }
+    }while(generator_input.empty() || (generator_num != 1 && generator_num != 2));
 
     // Output string based on selected option
     if(generator_num == 1){
         cout << "1. Single generation" << endl;
     }else if(generator_num == 2){
         cout << "2. Multiple generation" << endl;
-    }else{
-        generator_num = 0;
-        cout << "invalid input." << endl;
     }
 
     // Get user input to decide the length of the password
