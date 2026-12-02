@@ -2,6 +2,7 @@
 #include <random>
 #include <algorithm>
 #include <vector>
+#include <cmath>
 
 using namespace std;
 
@@ -39,6 +40,26 @@ vector<string> generate_multi_password(const string &characters, const int lengt
     return passwords;
 }
 
+void check_entropy(double character_usage, const int &length){
+    double entropy = log2(character_usage) * length;
+    //double entropy = 72;
+
+    if(entropy >= 100){
+        cout << "Password strength: Very strong" << endl;
+    }else if(entropy >= 75){
+        cout << "Password strength: Strong" << endl;
+    }else if(entropy >= 72){
+        cout << "Password strength: Weak" << endl;
+        cout << "The password is weak. Entropy is recommended to be higher than 75 bit." << endl;
+    }else{
+        cout << "Password strength: Very weak" << endl;
+        cout << "The password is too weak and predictable. Please change the password." << endl;
+        cout << "Entropy is recommended to be higher than 75 bit." << endl;
+    }
+
+    cout << "Entropy: " << entropy << " bit" << " (100 and up:Very strong 99-75:Strong 74-72:Weak 71-0: Weak)\n" <<endl;
+}
+
 void check_strength(const string &password){
     // Check if each character type is used in the password
     bool lower = false;
@@ -64,91 +85,30 @@ void check_strength(const string &password){
         }
     }
 
-    // Add weakness level if each character type is not used
-    string weakness_str;
-    int weakness_level = 0;
-    if(lower == false || upper == false || digit == false || symbol == false){
-        // Check if the lower case is not used
-        if(lower == false){
-            weakness_str += "・No lower case letters\n";
-            weakness_level += 1;
-        }
-        // Check if the upper case is not used
-        if(upper == false){
-            weakness_str += "・No upper case letters\n";
-            weakness_level += 1;
-        }
-        // Check if the digits are not used
-        if(digit == false){
-            weakness_str += "・No digits\n";
-            weakness_level += 1;
-        }
-        // Check if the special case is not used
-        if(symbol == false){
-            weakness_str += "・No symbols\n";
-            weakness_level += 1;
-        }
-    }
+    cout << "Password " << password << " migth be predictable with the following reason:\n" << endl;
 
-    // Change message depending on weakness level or length of password
-    // Output Warning if password length is under 15
-    // Criteria for the length of password is based on National Institude of Standards and Technology
+    // Check if the lower case is not used
+    if(lower == false){
+        cout << "・No lower case" <<endl;
+    }
+    // Check if the upper case is not used
+    if(upper == false){
+        cout << "・No upper case" <<endl;
+    }
+    // Check if the digits are not used
+    if(digit == false){
+        cout << "・No digits" <<endl;
+    }
+    // Check if the special case is not used
+    if(symbol == false){
+        cout << "・No symbols" <<endl;
+    }
     int password_len = password.length();
     if (password_len < 15){
-        cout << "** !!Warning!! ** The password " << "\"" << password << "\"" << " is too weak with the following reason:\n" << endl;
         cout << "・Password is recommended to be longer than 15 characters" <<endl;
-        // Output string if weakness level is 1 or above
-        if(weakness_level >= 1){
-            cout << weakness_str << endl;
-            cout << "Please change your password immediately\n" << endl;
-        }else{
-            cout << "\n" << "Please change your password immediately\n" << endl;
-        }
-    }else{
-        if(weakness_level >= 3){
-            // Output Warning if weakness level is 3 or above
-            cout << "** !!Warning!! ** The password " << "\"" << password << "\"" << " is too weak with the following reason:\n" << endl;
-            cout << weakness_str << endl;
-            cout << "Please change your password immediately\n" << endl;
-        }else if(weakness_level >= 1 && weakness_level < 3){
-            // Output Caution if weakness level is more than 1 but lower than 3
-            cout << "** Caution ** The password "<< "\"" << password << "\"" << " is not strong enough with following reason:\n" << endl;
-            cout << weakness_str << endl;
-        }else{
-            // Return nothing if weakness level is 0
-            return;
-        }
     }
-    
 
-        /*
-        // Change message depending on weakness level or length of password
-        if (password_len < 15 || weakness_level >= 3){
-            cout << "** !!Warning!! ** The password " << "\"" << password << "\"" << " is too weak with the following reason:\n" << endl;
-
-            if(password_len < 15 && weakness_level >= 3){
-                // Output Warning if password length is under 15 and if weakness level is 3 or above
-                cout << length_warning <<endl;
-                cout << weakness_str << endl;
-            }else if(password_len < 15){
-                // Output Warning if password length is under 15
-                cout << length_warning << "\n" <<endl;
-            }else if(weakness_level >= 3){
-                // Output Warning if weakness level is 3 or above
-                cout << weakness_str << endl;
-            }
-
-            cout << "Please change your password immediately\n" << endl;
-        }else if(password_len >= 15 && (weakness_level >= 1 && weakness_level < 3)){
-            // Output Caution if weakness level is more than 1 but lower than 3
-            cout << "** Caution ** The password "<< "\"" << password << "\"" << " is not strong enough with following reason:\n" << endl;
-            cout << weakness_str << endl;
-        }else{
-            // Return nothing if weakness level is 0
-            return;
-        }
-    }
-        */
+     cout << "\n" << endl;
 
     return;
 }
@@ -199,6 +159,9 @@ bool ask_character_usage(const string &message){
 }
 
 int main(){
+    cout << "*****************************" << endl;
+    cout << "*** Password Generator ***" << endl;
+    cout << "*****************************\n" << endl;
     // Get user input for single/multi password generation option
     string generator_input;
     int generator_num = 0;
@@ -228,7 +191,7 @@ int main(){
     // Repeat while the user input is empty or while the input is out of range
     // Criteria for the length of password is based on National Institude of Standards and Technology
     do{
-        cout << "Input the length of the password between 8-65: "<<endl;
+        cout << "Input the length of the password to generate between 8-65: "<<endl;
         //Get user input and convert input to string
         auto [input, input_to_num] = input_to_int();
         length_input = input;
@@ -244,24 +207,29 @@ int main(){
     const string upper_case = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
     const string digits = "0123456789";
     const string special_char = "!@#$%^&*";
+    double characters_usage = 0;
     // Repeat while the "characters" string is empty
     while (true)
     {
         // Ask if user wants to use lower case
         if(ask_character_usage("Use lower case? (Y/N):") == true){
             characters += lower_case;
+            characters_usage += 26;
         }
         // Ask if user wants to use upper case
         if(ask_character_usage("Use upper case? (Y/N):") == true){
             characters += upper_case;
+            characters_usage += 26;
         }
         // Ask if user wants to use digits
         if(ask_character_usage("Use digits? (Y/N):") == true){
             characters += digits;
+            characters_usage += 10;
         }
         // Ask if user wants to use special character
         if(ask_character_usage("Use special character? (Y/N):") == true){
             characters += special_char;
+            characters_usage += 8;
         }
         // Output error message if characters string is empty
         if(characters.empty()){
@@ -287,7 +255,7 @@ int main(){
         cout << "\n" << "==== Password generated!! ====\n" << endl;
         cout << password << "\n" << endl;
         cout << "===============================\n" << endl;
-
+        check_entropy(characters_usage, lenght);
         // Check the strength of the password and output string if there is any warning or caution
         check_strength(password);
     }else if(generator_num == 2){
@@ -312,7 +280,7 @@ int main(){
             cout << password << "\n" << endl;
         }
         cout << "===============================\n" << endl;
-        
+        check_entropy(characters_usage, lenght);
         // Check the strength of the password and output string if there is any warning or caution
         for(auto password : passwords){
             check_strength(password);
