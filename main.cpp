@@ -128,7 +128,7 @@ pair<string, int> input_to_int(){
     try{
         num = stoi(input);
     }catch(...){
-        cout << "invalid input." << endl;
+        cout << "invalid input.\n" << endl;
         num = 0;
     }
 
@@ -152,7 +152,7 @@ bool ask_character_usage(const string &message){
             // Set character type usage to false
             character_usage = false;
         }else{
-            cout << "invalid input." << endl;
+            cout << "invalid input.\n" << endl;
         }
     }while(input.empty() || input != "Y" && input != "y" && input != "N" && input != "n");
 
@@ -176,15 +176,15 @@ int main(){
         generator_input = input;
         generator_num = input_to_num;
         if(generator_num != 1 && generator_num != 2){
-            cout << "invalid input." << endl;
+            cout << "invalid input.\n" << endl;
         }
     }while(generator_input.empty() || (generator_num != 1 && generator_num != 2));
 
     // Output string based on selected option
     if(generator_num == 1){
-        cout << "1. Single generation" << endl;
+        cout << "1. Single generation\n" << endl;
     }else if(generator_num == 2){
-        cout << "2. Multiple generation" << endl;
+        cout << "2. Multiple generation\n" << endl;
     }
 
     // Get user input to decide the length of the password
@@ -198,10 +198,13 @@ int main(){
         auto [input, input_to_num] = input_to_int();
         length_input = input;
         lenght = input_to_num;
+        if(lenght < 8 || lenght > 65){
+            cout << "invalid input.\n" << endl;
+        }
     }while(length_input.empty() || (lenght < 8 || lenght > 65) );
     
     // Output string based on selected length
-    cout << "Length of password: " << lenght << endl;
+    cout << "Length of password: " << lenght << "\n" << endl;
 
     // Get user input to decide which type of characters to use in password generation
     string characters;
@@ -271,6 +274,9 @@ int main(){
             auto [input, input_to_num] = input_to_int();
             passwords_input = input;
             passwords_num = input_to_num;
+            if(passwords_num <= 0 || passwords_num > 10){
+                cout << "invalid input.\n" << endl;
+            }
         }while(passwords_input.empty() || (passwords_num <= 0 || passwords_num > 10) );
 
         // Generate multiple password
