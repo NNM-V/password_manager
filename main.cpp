@@ -42,22 +42,23 @@ vector<string> generate_multi_password(const string &characters, const int lengt
 
 void check_entropy(double character_usage, const int &length){
     double entropy = log2(character_usage) * length;
-    //double entropy = 72;
 
     if(entropy >= 100){
         cout << "Password strength: Very strong" << endl;
+        cout << "Entropy: " << entropy << " bit" << " (100 and up:Very strong 99-75:Strong 74-72:Weak 71-0: Weak)\n" <<endl;
     }else if(entropy >= 75){
         cout << "Password strength: Strong" << endl;
+        cout << "Entropy: " << entropy << " bit" << " (100 and up:Very strong 99-75:Strong 74-72:Weak 71-0: Weak)\n" <<endl;
     }else if(entropy >= 72){
         cout << "Password strength: Weak" << endl;
-        cout << "The password is weak. Entropy is recommended to be higher than 75 bit." << endl;
+        cout << "Entropy: " << entropy << " bit" << " (100 and up:Very strong 99-75:Strong 74-72:Weak 71-0: Weak)\n" <<endl;
+        cout << "The password is weak. Entropy is recommended to be higher than 75 bit.\n" << endl;
     }else{
         cout << "Password strength: Very weak" << endl;
+        cout << "Entropy: " << entropy << " bit" << " (100 and up:Very strong 99-75:Strong 74-72:Weak 71-0: Weak)\n" <<endl;
         cout << "The password is too weak and predictable. Please change the password." << endl;
-        cout << "Entropy is recommended to be higher than 75 bit." << endl;
+        cout << "Entropy is recommended to be higher than 75 bit.\n" << endl;
     }
-
-    cout << "Entropy: " << entropy << " bit" << " (100 and up:Very strong 99-75:Strong 74-72:Weak 71-0: Weak)\n" <<endl;
 }
 
 void check_strength(const string &password){
@@ -85,30 +86,30 @@ void check_strength(const string &password){
         }
     }
 
-    cout << "Password " << password << " migth be predictable with the following reason:\n" << endl;
-
-    // Check if the lower case is not used
-    if(lower == false){
-        cout << "・No lower case" <<endl;
-    }
-    // Check if the upper case is not used
-    if(upper == false){
-        cout << "・No upper case" <<endl;
-    }
-    // Check if the digits are not used
-    if(digit == false){
-        cout << "・No digits" <<endl;
-    }
-    // Check if the special case is not used
-    if(symbol == false){
-        cout << "・No symbols" <<endl;
-    }
     int password_len = password.length();
-    if (password_len < 15){
-        cout << "・Password is recommended to be longer than 15 characters" <<endl;
+    if(password_len < 15 || lower == false || upper == false || digit == false || symbol == false){
+        cout << "Password " << "\"" << password << "\"" << " migth be easily predicted by following reason:" << endl;
+        // Check if the lower case is not used
+        if(lower == false){
+            cout << "・No lower case" <<endl;
+        }
+        // Check if the upper case is not used
+        if(upper == false){
+            cout << "・No upper case" <<endl;
+        }
+        // Check if the digits are not used
+        if(digit == false){
+            cout << "・No digits" <<endl;
+        }
+        // Check if the special case is not used
+        if(symbol == false){
+            cout << "・No symbols" <<endl;
+        }
+        if (password_len < 15){
+            cout << "・Password is recommended to be longer than 15 characters" <<endl;
+        }
+        cout << "\n" << endl;
     }
-
-     cout << "\n" << endl;
 
     return;
 }
@@ -191,7 +192,7 @@ int main(){
     // Repeat while the user input is empty or while the input is out of range
     // Criteria for the length of password is based on National Institude of Standards and Technology
     do{
-        cout << "Input the length of the password to generate between 8-65: "<<endl;
+        cout << "Input the desired password length (between 8-65 characters): "<<endl;
         //Get user input and convert input to string
         auto [input, input_to_num] = input_to_int();
         length_input = input;
@@ -227,7 +228,7 @@ int main(){
             characters_usage += 10;
         }
         // Ask if user wants to use special character
-        if(ask_character_usage("Use special character? (Y/N):") == true){
+        if(ask_character_usage("Use symbols?(!@#$%^&*) (Y/N):") == true){
             characters += special_char;
             characters_usage += 8;
         }
