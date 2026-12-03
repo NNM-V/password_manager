@@ -2,7 +2,7 @@
 
 using namespace std;
 
-pair<std::string, int> StringHandling::input_to_int(){
+pair<std::string, int> StringHandling::input_to_int() {
     // Get user input
     string input;
     getline(cin, input);
@@ -23,7 +23,7 @@ pair<std::string, int> StringHandling::input_to_int(){
     return {input, num};
 }
 
-bool StringHandling::check_yes_no(const std::string &message){
+bool StringHandling::check_yes_no(const std::string &message) {
     // Get user input and return character type usage
     string input;
     bool yes = false;

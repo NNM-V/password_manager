@@ -6,11 +6,7 @@
 
 using namespace std;
 
-void ask_generator_option(){
-
-}
-
-int main(){
+int main() {
     cout << "*****************************" << endl;
     cout << "*** Password Generator ***" << endl;
     cout << "*****************************\n" << endl;
@@ -42,7 +38,7 @@ int main(){
     
     // Get user input to decide the length of the password
     string length_input;
-    int lenght = 0;
+    int length = 0;
     // Repeat while the user input is empty or while the input is out of range
     // Criteria for the length of password is based on National Institude of Standards and Technology
     do{
@@ -50,14 +46,14 @@ int main(){
         //Get user input and convert input to string
         auto [input, input_to_num] = string_handling.input_to_int();
         length_input = input;
-        lenght = input_to_num;
-        if(lenght < 8 || lenght > 65){
+        length = input_to_num;
+        if(length < 8 || length > 65){
             cout << "invalid input.\n" << endl;
         }
-    }while(length_input.empty() || (lenght < 8 || lenght > 65) );
+    }while(length_input.empty() || (length < 8 || length > 65) );
     
     // Output string based on selected length
-    cout << "Length of password: " << lenght << "\n" << endl;
+    cout << "Length of password: " << length << "\n" << endl;
 
     // Get user input to decide which type of characters to use in password generation
     string characters;
@@ -105,13 +101,13 @@ int main(){
     // Generate check the strength of password based on generating option
     if(generator_num == 1){
         // Generate single password
-        const string password = generator.generate_single_password(characters, lenght);
+        const string password = generator.generate_single_password(characters, length);
 
         // Output password
         cout << "\n" << "==== Password generated!! ====\n" << endl;
         cout << password << "\n" << endl;
         cout << "===============================\n" << endl;
-        checker.check_entropy(characters_usage, lenght);
+        checker.check_entropy(characters_usage, length);
         // Check the strength of the password and output string if there is any warning or caution
         checker.check_strength(password);
     }else if(generator_num == 2){
@@ -131,7 +127,7 @@ int main(){
         }while(passwords_input.empty() || (passwords_num <= 0 || passwords_num > 10) );
 
         // Generate multiple password
-        vector<string> passwords = generator.generate_multi_password(characters, lenght, passwords_num);
+        vector<string> passwords = generator.generate_multi_password(characters, length, passwords_num);
 
         // Output password
         cout << "\n" << "==== Password generated!! ====\n" << endl;
@@ -139,7 +135,7 @@ int main(){
             cout << password << "\n" << endl;
         }
         cout << "===============================\n" << endl;
-        checker.check_entropy(characters_usage, lenght);
+        checker.check_entropy(characters_usage, length);
         // Check the strength of the password and output string if there is any warning or caution
         for(auto password : passwords){
             checker.check_strength(password);

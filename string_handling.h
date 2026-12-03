@@ -6,7 +6,7 @@
 
 class StringHandling {
     public:
-        StringHandling(){};
+        StringHandling() {};
         std::pair<std::string, int> input_to_int();
         bool check_yes_no(const std::string &message);
 };

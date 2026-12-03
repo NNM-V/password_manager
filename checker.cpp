@@ -2,7 +2,7 @@
 
 using namespace std;
 
-void Checker::check_entropy(double character_usage, const int &length){
+void Checker::check_entropy(double character_usage, const int &length) {
     double entropy = log2(character_usage) * length;
 
     if(entropy >= 100){
@@ -23,7 +23,7 @@ void Checker::check_entropy(double character_usage, const int &length){
     }
 }
 
-void Checker::check_strength(const string &password){
+void Checker::check_strength(const string &password) {
     // Check if each character type is used in the password
     bool lower = false;
     bool upper = false;

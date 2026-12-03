@@ -6,7 +6,7 @@
 
 class Checker {
     public:
-        Checker(){};
+        Checker() {};
         void check_entropy(double character_usage, const int &length);
         void check_strength(const std::string &password);
 };

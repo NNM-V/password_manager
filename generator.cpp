@@ -2,6 +2,20 @@
 
 using namespace std;
 
+string Generator::generate_single_password(const string &characters, const int length){
+    // Process random string to discrete uniform distribution
+    uniform_int_distribution<> dist(0, characters.size() - 1);
+    string password;
+ 
+    // Generate random string based on distribution
+    // Add random string to "password" string to create configured length of password configured
+    for (size_t i = 0; i < length; ++i) {
+        password += characters[dist(engine_)];
+    }
+
+    return password;
+}
+
 vector<string> Generator::generate_multi_password(const string &characters, const int length, const int passwords_num){
     // Process random string to discrete uniform distribution
     uniform_int_distribution<> dist(0, characters.size() - 1);
@@ -21,18 +35,4 @@ vector<string> Generator::generate_multi_password(const string &characters, cons
     }
 
     return passwords;
-}
-
-string Generator::generate_single_password(const string &characters, const int length){
-    // Process random string to discrete uniform distribution
-    uniform_int_distribution<> dist(0, characters.size() - 1);
-    string password;
- 
-    // Generate random string based on distribution
-    // Add random string to "password" string to create configured length of password configured
-    for (size_t i = 0; i < length; ++i) {
-        password += characters[dist(engine_)];
-    }
-
-    return password;
 }
