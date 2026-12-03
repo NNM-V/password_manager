@@ -46,3 +46,116 @@ bool StringHandling::check_yes_no(const std::string &message) {
 
     return yes;
 }
+
+int StringHandling::ask_generator_option(){
+    // Get user input for single/multi password generation option
+    string generator_input;
+    int generator_num = 0;
+    // Repeat while the user input is empty or when value is not 1 or 2
+     do{
+        cout << "Choose the generating option by typing in the number: " << endl;
+        cout << "1. Single generation" << "\n" << "2. Multiple generation" << endl;
+        //Get user input and convert input to string
+        auto [input, input_to_num] = input_to_int();
+        generator_input = input;
+        generator_num = input_to_num;
+        if(generator_num != 1 && generator_num != 2){
+            cout << "invalid input.\n" << endl;
+        }
+    }while(generator_input.empty() || (generator_num != 1 && generator_num != 2));
+
+    // Output string based on selected option
+    if(generator_num == 1){
+        cout << "1. Single generation\n" << endl;
+    }else if(generator_num == 2){
+        cout << "2. Multiple generation\n" << endl;
+    }
+
+    return generator_num;
+}
+
+int StringHandling::ask_length_option(){
+    // Get user input to decide the length of the password
+    string length_input;
+    int length = 0;
+    // Repeat while the user input is empty or while the input is out of range
+    // Criteria for the length of password is based on National Institude of Standards and Technology
+    do{
+        cout << "Input the desired password length (between 8-65 characters): "<<endl;
+        //Get user input and convert input to string
+        auto [input, input_to_num] = input_to_int();
+        length_input = input;
+        length = input_to_num;
+        if(length < 8 || length > 65){
+            cout << "invalid input.\n" << endl;
+        }
+    }while(length_input.empty() || (length < 8 || length > 65) );
+    
+    // Output string based on selected length
+    cout << "Length of password: " << length << "\n" << endl;
+
+    return length;
+}
+
+int StringHandling::ask_multipe_generator_option(){
+    // Get user input to set the amount of password to generate
+    string passwords_input;
+    int passwords_num = 0;
+    // Repeat while the user input is empty or while the input is out of range
+    do{
+        cout << "Input the number of passwords to generate between 1-10: "<<endl;
+        //Get user input and convert input to string
+        auto [input, input_to_num] = input_to_int();
+        passwords_input = input;
+        passwords_num = input_to_num;
+        if(passwords_num <= 0 || passwords_num > 10){
+            cout << "invalid input.\n" << endl;
+        }
+    }while(passwords_input.empty() || (passwords_num <= 0 || passwords_num > 10) );
+
+    return passwords_num;
+}
+
+pair<string, int> StringHandling::ask_character_usage(){
+    // Get user input to decide which type of characters to use in password generation
+    string characters;
+    double pattern = 0;
+    const string lower_case = "abcdefghijklmnopqrstuvwxyz";
+    const string upper_case = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    const string digits = "0123456789";
+    const string special_char = "!@#$%^&*";
+    // Repeat while the "characters" string is empty
+    while (true)
+    {
+        // Ask if user wants to use lower case
+        if(check_yes_no("Use lower case? (Y/N):") == true){
+            characters += lower_case;
+            pattern += 26;
+        }
+        // Ask if user wants to use upper case
+        if(check_yes_no("Use upper case? (Y/N):") == true){
+            characters += upper_case;
+            pattern += 26;
+        }
+        // Ask if user wants to use digits
+        if(check_yes_no("Use digits? (Y/N):") == true){
+            characters += digits;
+            pattern += 10;
+        }
+        // Ask if user wants to use special character
+        if(check_yes_no("Use symbols?(!@#$%^&*) (Y/N):") == true){
+            characters += special_char;
+            pattern += 8;
+        }
+        // Output error message if characters string is empty
+        if(characters.empty()){
+            cout << "Unable to generate password. Choose at least one character" << endl;
+            characters.clear();
+            continue;
+        }else{
+            break;
+        }
+    }
+
+    return {characters, pattern};
+}
