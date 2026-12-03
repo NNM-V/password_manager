@@ -70,22 +70,22 @@ int main(){
     while (true)
     {
         // Ask if user wants to use lower case
-        if(string_handling.ask_character_usage("Use lower case? (Y/N):") == true){
+        if(string_handling.check_yes_no("Use lower case? (Y/N):") == true){
             characters += lower_case;
             characters_usage += 26;
         }
         // Ask if user wants to use upper case
-        if(string_handling.ask_character_usage("Use upper case? (Y/N):") == true){
+        if(string_handling.check_yes_no("Use upper case? (Y/N):") == true){
             characters += upper_case;
             characters_usage += 26;
         }
         // Ask if user wants to use digits
-        if(string_handling.ask_character_usage("Use digits? (Y/N):") == true){
+        if(string_handling.check_yes_no("Use digits? (Y/N):") == true){
             characters += digits;
             characters_usage += 10;
         }
         // Ask if user wants to use special character
-        if(string_handling.ask_character_usage("Use symbols?(!@#$%^&*) (Y/N):") == true){
+        if(string_handling.check_yes_no("Use symbols?(!@#$%^&*) (Y/N):") == true){
             characters += special_char;
             characters_usage += 8;
         }
@@ -105,7 +105,7 @@ int main(){
     // Generate check the strength of password based on generating option
     if(generator_num == 1){
         // Generate single password
-        const string password = generator.generate_password(characters, lenght);
+        const string password = generator.generate_single_password(characters, lenght);
 
         // Output password
         cout << "\n" << "==== Password generated!! ====\n" << endl;

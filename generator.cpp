@@ -23,7 +23,7 @@ vector<string> Generator::generate_multi_password(const string &characters, cons
     return passwords;
 }
 
-string Generator::generate_password(const string &characters, const int length){
+string Generator::generate_single_password(const string &characters, const int length){
     // Process random string to discrete uniform distribution
     uniform_int_distribution<> dist(0, characters.size() - 1);
     string password;

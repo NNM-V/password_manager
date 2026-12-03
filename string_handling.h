@@ -8,7 +8,7 @@ class StringHandling {
     public:
         StringHandling(){};
         std::pair<std::string, int> input_to_int();
-        bool ask_character_usage(const std::string &message);
+        bool check_yes_no(const std::string &message);
 };
 
 #endif //PASSWORDCHECKER_STRINGHANDLING_H_

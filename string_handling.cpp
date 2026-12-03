@@ -23,10 +23,10 @@ pair<std::string, int> StringHandling::input_to_int(){
     return {input, num};
 }
 
-bool StringHandling::ask_character_usage(const std::string &message){
+bool StringHandling::check_yes_no(const std::string &message){
     // Get user input and return character type usage
     string input;
-    bool character_usage = false;
+    bool yes = false;
     // Repeat while the user input is empty or while the input is not yes or no
     do{
         cout << message << endl;
@@ -34,15 +34,15 @@ bool StringHandling::ask_character_usage(const std::string &message){
 
         if(input == "Y" || input == "y"){
             // Set character type usage to true
-            character_usage = true;
+            yes = true;
             break;
         }else if(input == "N" || input == "n"){
             // Set character type usage to false
-            character_usage = false;
+            yes = false;
         }else{
             cout << "invalid input.\n" << endl;
         }
     }while(input.empty() || input != "Y" && input != "y" && input != "N" && input != "n");
 
-    return character_usage;
+    return yes;
 }
