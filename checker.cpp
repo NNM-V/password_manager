@@ -29,21 +29,21 @@ void Checker::check_strength(const string &password) {
     bool upper = false;
     bool digit = false;
     bool symbol = false;
-    for(char c : password){
+    for(char c : password) {
         // Check if the char is lower case
-        if(islower(c)){
+        if(islower(c)) {
             lower = true;
         }
         // Check if the char is upper case
-        if(isupper(c)){
+        if(isupper(c)) {
             upper = true;
         }
         // Check if the char is digit
-        if(isdigit(c)){
+        if(isdigit(c)) {
             digit = true;
         }
         // Check if the char is special character
-        if(c == '!' || c == '@' || c == '$' || c == '%' || c == '^' || c == '&' || c == '*'){
+        if(c == '!' || c == '@' || c == '$' || c == '%' || c == '^' || c == '&' || c == '*') {
             symbol = true;
         }
     }
@@ -52,22 +52,22 @@ void Checker::check_strength(const string &password) {
     if(password_len < 15 || lower == false || upper == false || digit == false || symbol == false){
         cout << "Password " << "\"" << password << "\"" << " migth be easily predicted by following reason:" << endl;
         // Check if the lower case is not used
-        if(lower == false){
+        if(lower == false) {
             cout << "・No lower case" <<endl;
         }
         // Check if the upper case is not used
-        if(upper == false){
+        if(upper == false) {
             cout << "・No upper case" <<endl;
         }
         // Check if the digits are not used
-        if(digit == false){
+        if(digit == false) {
             cout << "・No digits" <<endl;
         }
         // Check if the special case is not used
-        if(symbol == false){
+        if(symbol == false) {
             cout << "・No symbols" <<endl;
         }
-        if (password_len < 15){
+        if (password_len < 15) {
             cout << "・Password is recommended to be longer than 15 characters" <<endl;
         }
         cout << "\n" << endl;

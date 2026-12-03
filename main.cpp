@@ -33,7 +33,7 @@ int main() {
         cout << password << "\n" << endl;
         cout << "===============================\n" << endl;
 
-        // Check entropy
+        // Calculate entropy
         checker.check_entropy(pattern, length);
         // Check the strength of the password and output string if there is any warning or caution
         checker.check_strength(password);
@@ -51,7 +51,7 @@ int main() {
         }
         cout << "===============================\n" << endl;
 
-        // Check entropy
+        // Calculate entropy
         checker.check_entropy(pattern, length);
         // Check the strength of the password and output string if there is any warning or caution
         for(const auto &password : passwords) {

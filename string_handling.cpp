@@ -32,11 +32,11 @@ bool StringHandling::check_yes_no(const std::string &message) {
         cout << message << endl;
         getline(cin, input);
 
-        if(input == "Y" || input == "y"){
+        if(input == "Y" || input == "y") {
             // Set character type usage to true
             yes = true;
             break;
-        }else if(input == "N" || input == "n"){
+        }else if(input == "N" || input == "n") {
             // Set character type usage to false
             yes = false;
         }else{
@@ -47,7 +47,7 @@ bool StringHandling::check_yes_no(const std::string &message) {
     return yes;
 }
 
-int StringHandling::ask_generator_option(){
+int StringHandling::ask_generator_option() {
     // Get user input for single/multi password generation option
     string generator_input;
     int generator_num = 0;
@@ -59,15 +59,15 @@ int StringHandling::ask_generator_option(){
         auto [input, input_to_num] = input_to_int();
         generator_input = input;
         generator_num = input_to_num;
-        if(generator_num != 1 && generator_num != 2){
+        if(generator_num != 1 && generator_num != 2) {
             cout << "invalid input.\n" << endl;
         }
     }while(generator_input.empty() || (generator_num != 1 && generator_num != 2));
 
     // Output string based on selected option
-    if(generator_num == 1){
+    if(generator_num == 1) {
         cout << "1. Single generation\n" << endl;
-    }else if(generator_num == 2){
+    }else if(generator_num == 2) {
         cout << "2. Multiple generation\n" << endl;
     }
 
@@ -86,7 +86,7 @@ int StringHandling::ask_length_option(){
         auto [input, input_to_num] = input_to_int();
         length_input = input;
         length = input_to_num;
-        if(length < 8 || length > 65){
+        if(length < 8 || length > 65) {
             cout << "invalid input.\n" << endl;
         }
     }while(length_input.empty() || (length < 8 || length > 65) );
@@ -108,7 +108,7 @@ int StringHandling::ask_multipe_generator_option(){
         auto [input, input_to_num] = input_to_int();
         passwords_input = input;
         passwords_num = input_to_num;
-        if(passwords_num <= 0 || passwords_num > 10){
+        if(passwords_num <= 0 || passwords_num > 10) {
             cout << "invalid input.\n" << endl;
         }
     }while(passwords_input.empty() || (passwords_num <= 0 || passwords_num > 10) );
@@ -128,27 +128,27 @@ pair<string, int> StringHandling::ask_character_usage(){
     while (true)
     {
         // Ask if user wants to use lower case
-        if(check_yes_no("Use lower case? (Y/N):") == true){
+        if(check_yes_no("Use lower case? (Y/N):") == true) {
             characters += lower_case;
             pattern += 26;
         }
         // Ask if user wants to use upper case
-        if(check_yes_no("Use upper case? (Y/N):") == true){
+        if(check_yes_no("Use upper case? (Y/N):") == true) {
             characters += upper_case;
             pattern += 26;
         }
         // Ask if user wants to use digits
-        if(check_yes_no("Use digits? (Y/N):") == true){
+        if(check_yes_no("Use digits? (Y/N):") == true) {
             characters += digits;
             pattern += 10;
         }
         // Ask if user wants to use special character
-        if(check_yes_no("Use symbols?(!@#$%^&*) (Y/N):") == true){
+        if(check_yes_no("Use symbols?(!@#$%^&*) (Y/N):") == true) {
             characters += special_char;
             pattern += 8;
         }
         // Output error message if characters string is empty
-        if(characters.empty()){
+        if(characters.empty()) {
             cout << "Unable to generate password. Choose at least one character" << endl;
             characters.clear();
             continue;
