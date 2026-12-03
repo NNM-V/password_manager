@@ -12,6 +12,7 @@ class Generator {
     public:
         // Create instance of seed
         Generator():engine_(std::random_device{}()) {};
+        uniform_int_distribution<> distribution(const string &characters);
         std::string generate_single_password(const std::string &characters, const int length);
         std::vector<std::string> generate_multi_password(const std::string &characters, const int length, const int passwords_num);
 };
