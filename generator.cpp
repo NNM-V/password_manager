@@ -1,4 +1,5 @@
 # include "generator.h"
+#include "string_handling.h"
 
 using namespace std;
 

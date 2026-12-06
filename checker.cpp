@@ -1,10 +1,89 @@
 # include "checker.h"
+#include "string_handling.h"
 
 using namespace std;
 
-void Checker::check_entropy(double character_usage, const int &length) {
-    double entropy = log2(character_usage) * length;
+bool Checker::lower_usage(){
+    // Check if each character type is used in the password
+    bool lower = false;
+    for(char c : password_) {
+        // Check if the char is lower case
+        if(islower(c)) {
+            lower = true;
+        }
+    }
 
+    return lower;
+}
+
+bool Checker::upper_usage(){
+    bool upper = false;
+    for(char c : password_) {
+        // Check if the char is upper case
+        if(isupper(c)) {
+            upper = true;
+        }
+    }
+
+    return upper;
+}
+
+bool Checker::digits_usage(){
+    bool digits = false;
+    for(char c : password_) {
+        // Check if the char is upper case
+        if(isdigit(c)) {
+            digits = true;
+        }
+    }
+
+    return digits;
+}
+
+bool Checker::symbols_usage(){
+     bool symbols = false;
+    for(char c : password_) {
+        // Check if the char is upper case
+        if(isdigit(c)) {
+            symbols = true;
+        }
+    }
+
+    return symbols;
+}
+
+int Checker::character_pattern(){
+    // Check if each character type is used in the password
+    int pattern = 0;
+    bool lower = lower_usage();
+    bool upper = upper_usage();
+    bool digit = digits_usage();
+    bool symbol = symbols_usage();
+
+    // Check if the lower case is not used
+    if(lower == true) {
+        pattern += 26;
+    }
+    // Check if the upper case is not used
+    if(upper == true) {
+         pattern += 26;
+    }
+    // Check if the digits are not used
+    if(digit == true) {
+         pattern += 10;
+    }
+    // Check if the special case is not used
+    if(symbol == true) {
+        pattern += 8;
+    }
+
+    return pattern;
+}
+
+void Checker::check_entropy(const int &length) {
+    int pattern = character_pattern(); 
+    double entropy = log2(pattern) * length;
+    
     if(entropy >= 100){
         cout << "Password strength: Very strong" << endl;
         cout << "Entropy: " << entropy << " bit" << " (100 and up:Very strong 99-75:Strong 74-72:Weak 71-0: Weak)\n" <<endl;
@@ -23,34 +102,16 @@ void Checker::check_entropy(double character_usage, const int &length) {
     }
 }
 
-void Checker::check_strength(const string &password) {
+void Checker::check_strength() {
     // Check if each character type is used in the password
-    bool lower = false;
-    bool upper = false;
-    bool digit = false;
-    bool symbol = false;
-    for(char c : password) {
-        // Check if the char is lower case
-        if(islower(c)) {
-            lower = true;
-        }
-        // Check if the char is upper case
-        if(isupper(c)) {
-            upper = true;
-        }
-        // Check if the char is digit
-        if(isdigit(c)) {
-            digit = true;
-        }
-        // Check if the char is special character
-        if(c == '!' || c == '@' || c == '$' || c == '%' || c == '^' || c == '&' || c == '*') {
-            symbol = true;
-        }
-    }
+    bool lower = lower_usage();
+    bool upper = upper_usage();
+    bool digit = digits_usage();
+    bool symbol = symbols_usage();
 
-    int password_len = password.length();
+    int password_len = password_.length();
     if(password_len < 15 || lower == false || upper == false || digit == false || symbol == false){
-        cout << "Password " << "\"" << password << "\"" << " migth be easily predicted by following reason:" << endl;
+        cout << "Password " << "\"" << password_ << "\"" << " migth be easily predicted by following reason:" << endl;
         // Check if the lower case is not used
         if(lower == false) {
             cout << "・No lower case" <<endl;

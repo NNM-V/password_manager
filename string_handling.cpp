@@ -47,6 +47,26 @@ bool StringHandling::check_yes_no(const std::string &message) {
     return yes;
 }
 
+int StringHandling::ask_menu_option() {
+    // Get user input for single/multi password generation option
+    string menu;
+    int menu_num = 0;
+    // Repeat while the user input is empty or when value is not 1 or 2
+     do{
+        cout << "Choose the function to use:" << endl;
+        cout << "1: Password Generator 2: Password Strength Checker" << endl;
+        //Get user input and convert input to string
+        auto [input, input_to_num] = input_to_int();
+        menu = input;
+        menu_num = input_to_num;
+        if(menu_num != 1 && menu_num != 2) {
+            cout << "invalid input.\n" << endl;
+        }
+    }while(menu.empty() || (menu_num != 1 && menu_num != 2));
+
+    return menu_num;
+}
+
 int StringHandling::ask_generator_option() {
     // Get user input for single/multi password generation option
     string generator_input;
@@ -116,10 +136,9 @@ int StringHandling::ask_multipe_generator_option(){
     return passwords_num;
 }
 
-pair<string, int> StringHandling::ask_character_usage(){
+string StringHandling::ask_character_usage(){
     // Get user input to decide which type of characters to use in password generation
     string characters;
-    double pattern = 0;
     const string lower_case = "abcdefghijklmnopqrstuvwxyz";
     const string upper_case = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
     const string digits = "0123456789";
@@ -130,22 +149,18 @@ pair<string, int> StringHandling::ask_character_usage(){
         // Ask if user wants to use lower case
         if(check_yes_no("Use lower case? (Y/N):") == true) {
             characters += lower_case;
-            pattern += 26;
         }
         // Ask if user wants to use upper case
         if(check_yes_no("Use upper case? (Y/N):") == true) {
             characters += upper_case;
-            pattern += 26;
         }
         // Ask if user wants to use digits
         if(check_yes_no("Use digits? (Y/N):") == true) {
             characters += digits;
-            pattern += 10;
         }
         // Ask if user wants to use special character
         if(check_yes_no("Use symbols?(!@#$%^&*) (Y/N):") == true) {
             characters += special_char;
-            pattern += 8;
         }
         // Output error message if characters string is empty
         if(characters.empty()) {
@@ -157,5 +172,18 @@ pair<string, int> StringHandling::ask_character_usage(){
         }
     }
 
-    return {characters, pattern};
+    return characters;
+}
+
+string StringHandling::ask_user_password() {
+    // Get user input to set the amount of password to generate
+    string input;
+    // Repeat while the user input is empty or while the input is out of range
+    do{
+        cout << "Input your password you desire to check"<<endl;
+        //Get user input and convert input to string
+        getline(cin, input);
+    }while(input.empty());
+
+    return input;
 }
