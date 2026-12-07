@@ -76,7 +76,7 @@ int StringHandling::ask_generator_option() {
     // Get user input for single/multi password generation option
     string generator_input;
     int generator_num = 0;
-    
+
     // Repeat while the user input is empty or when value is not 1 or 2
      do{
         cout << "Choose the generating option by typing in the number: " << endl;
@@ -150,7 +150,7 @@ string StringHandling::ask_character_usage(){
     const string lower_case = "abcdefghijklmnopqrstuvwxyz";
     const string upper_case = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
     const string digits = "0123456789";
-    const string special_char = "!@#$%^&*";
+    const string symbols = "!@#$%^&*";
 
     // Repeat while the "characters" string is empty
     while (true)
@@ -167,9 +167,9 @@ string StringHandling::ask_character_usage(){
         if(check_yes_no("Use digits? (Y/N):") == true) {
             characters += digits;
         }
-        // Ask if user wants to use special character
+        // Ask if user wants to use symbols
         if(check_yes_no("Use symbols?(!@#$%^&*) (Y/N):") == true) {
-            characters += special_char;
+            characters += symbols;
         }
         // Output error message if characters string is empty
         if(characters.empty()) {
