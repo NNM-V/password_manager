@@ -9,8 +9,8 @@ class Generator {
     public:
         // Create instance of seed
         Generator() {};
-        std::string generate_single_password(const std::string &characters, const int length);
-        std::vector<std::string> generate_multi_password(const std::string &characters, const int length, const int passwords_num);
+        std::string generate_single_password(const std::string& characters, const int length);
+        std::vector<std::string> generate_multi_password(const std::string& characters, const int length, const int passwords_num);
 };
 
 #endif //PASSWORDCHECKER_GENERATOR_H_q

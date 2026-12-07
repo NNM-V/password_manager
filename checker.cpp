@@ -1,5 +1,7 @@
-# include "checker.h"
+#include "checker.h"
 #include "string_handling.h"
+
+#include <cmath>
 
 using namespace std;
 
@@ -72,7 +74,7 @@ int Checker::character_pattern(){
     if(digit == true) {
          pattern += 10;
     }
-    // Check if the special case is not used
+    // Check if the symbols are not used
     if(symbol == true) {
         pattern += 8;
     }
@@ -80,7 +82,7 @@ int Checker::character_pattern(){
     return pattern;
 }
 
-void Checker::check_entropy(const int &length) {
+void Checker::check_entropy(const int& length) {
     int pattern = character_pattern(); 
     double entropy = log2(pattern) * length;
     
@@ -111,7 +113,7 @@ void Checker::check_strength() {
 
     int password_len = password_.length();
     if(password_len < 15 || lower == false || upper == false || digit == false || symbol == false){
-        cout << "Password " << "\"" << password_ << "\"" << " migth be easily predicted by following reason:" << endl;
+        cout << "Password " << "\"" << password_ << "\"" << " might be easily predicted by following reason:" << endl;
         // Check if the lower case is not used
         if(lower == false) {
             cout << "・No lower case" <<endl;
@@ -124,7 +126,7 @@ void Checker::check_strength() {
         if(digit == false) {
             cout << "・No digits" <<endl;
         }
-        // Check if the special case is not used
+        // Check if the symbols are not used
         if(symbol == false) {
             cout << "・No symbols" <<endl;
         }

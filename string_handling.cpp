@@ -1,5 +1,8 @@
 #include "string_handling.h"
 
+#include <iostream>
+#include <algorithm>
+
 using namespace std;
 
 pair<std::string, int> StringHandling::input_to_int() {
@@ -23,10 +26,11 @@ pair<std::string, int> StringHandling::input_to_int() {
     return {input, num};
 }
 
-bool StringHandling::check_yes_no(const std::string &message) {
+bool StringHandling::check_yes_no(const std::string& message) {
     // Get user input and return character type usage
     string input;
     bool yes = false;
+
     // Repeat while the user input is empty or while the input is not yes or no
     do{
         cout << message << endl;
@@ -51,6 +55,7 @@ int StringHandling::ask_menu_option() {
     // Get user input for single/multi password generation option
     string menu;
     int menu_num = 0;
+
     // Repeat while the user input is empty or when value is not 1 or 2
      do{
         cout << "Choose the function to use:" << endl;
@@ -71,6 +76,7 @@ int StringHandling::ask_generator_option() {
     // Get user input for single/multi password generation option
     string generator_input;
     int generator_num = 0;
+    
     // Repeat while the user input is empty or when value is not 1 or 2
      do{
         cout << "Choose the generating option by typing in the number: " << endl;
@@ -98,6 +104,7 @@ int StringHandling::ask_length_option(){
     // Get user input to decide the length of the password
     string length_input;
     int length = 0;
+
     // Repeat while the user input is empty or while the input is out of range
     // Criteria for the length of password is based on National Institude of Standards and Technology
     do{
@@ -121,6 +128,7 @@ int StringHandling::ask_multipe_generator_option(){
     // Get user input to set the amount of password to generate
     string passwords_input;
     int passwords_num = 0;
+
     // Repeat while the user input is empty or while the input is out of range
     do{
         cout << "Input the number of passwords to generate between 1-10: "<<endl;
@@ -143,6 +151,7 @@ string StringHandling::ask_character_usage(){
     const string upper_case = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
     const string digits = "0123456789";
     const string special_char = "!@#$%^&*";
+
     // Repeat while the "characters" string is empty
     while (true)
     {
@@ -178,6 +187,7 @@ string StringHandling::ask_character_usage(){
 string StringHandling::ask_user_password() {
     // Get user input to set the amount of password to generate
     string input;
+
     // Repeat while the user input is empty or while the input is out of range
     do{
         cout << "Input your password you desire to check"<<endl;

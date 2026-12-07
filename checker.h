@@ -2,7 +2,6 @@
 #define PASSWORDCHECKER_CHECKER_H_
 
 #include <iostream>
-#include <cmath>
 
 class Checker {
     private:
@@ -15,7 +14,7 @@ class Checker {
         bool digits_usage();
         bool symbols_usage();
         int character_pattern();
-        void check_entropy(const int &length);
+        void check_entropy(const int& length);
         void check_strength();
 };
 
