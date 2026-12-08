@@ -1,8 +1,7 @@
 #ifndef PASSWORDCHECKER_GENERATOR_H_
 #define PASSWORDCHECKER_GENERATOR_H_
 
-#include <iostream>
-#include <random>
+#include <string>
 #include <vector>
 
 class Generator {

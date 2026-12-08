@@ -1,6 +1,8 @@
 #ifndef PASSWORDCHECKER_STRINGHANDLING_H_
 #define PASSWORDCHECKER_STRINGHANDLING_H_
 
+#include <string>
+
 class StringHandling {
     public:
         StringHandling() {};

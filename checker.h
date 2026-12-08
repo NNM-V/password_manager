@@ -1,7 +1,7 @@
 #ifndef PASSWORDCHECKER_CHECKER_H_
 #define PASSWORDCHECKER_CHECKER_H_
 
-#include <iostream>
+#include <string>
 
 class Checker {
     private:
