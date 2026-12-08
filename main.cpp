@@ -39,7 +39,7 @@ int main() {
 
             Checker checker(password);
             // Calculate entropy
-            checker.check_entropy(length);
+            checker.check_entropy();
             // Check the strength of the password and output string if there is any warning or caution
             checker.check_strength();
         }else if(generator_num == 2) {
@@ -59,7 +59,7 @@ int main() {
             // Calculate entropy
             Checker checker(passwords[0]);
             // Calculate entropy
-            checker.check_entropy(length);
+            checker.check_entropy();
 
             // Check the strength of the password and output string if there is any warning or caution
             for(const auto &password : passwords) {
@@ -75,7 +75,7 @@ int main() {
 
         Checker checker(password);
         // Calculate entropy
-        checker.check_entropy(password.length());
+        checker.check_entropy();
         // Check the strength of the password and output string if there is any warning or caution
         checker.check_strength();
     }

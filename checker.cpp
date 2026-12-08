@@ -83,10 +83,16 @@ int Checker::character_pattern(){
     return pattern;
 }
 
-void Checker::check_entropy(const int& length) {
+double Checker::calculate_entropy(const int& length){
     int pattern = character_pattern(); 
     double entropy = log2(pattern) * length;
     
+    return entropy;
+}
+
+void Checker::check_entropy() {
+    int entropy = calculate_entropy(password_.length());
+
     if(entropy >= 100){
         cout << "Password strength: Very strong" << endl;
         cout << "Entropy: " << entropy << " bit" << " (100 and up:Very strong 99-75:Strong 74-72:Weak 71-0: Weak)\n" <<endl;
