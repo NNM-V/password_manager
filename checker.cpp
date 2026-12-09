@@ -47,7 +47,7 @@ bool Checker::symbols_usage(){
      bool symbols = false;
     for(char c : password_) {
         // Check if the char is upper case
-        if(isdigit(c)) {
+        if(c == '!' || c == '@' || c == '$' || c == '%' || c == '^' || c == '&' || c == '*') {
             symbols = true;
         }
     }
@@ -79,7 +79,7 @@ int Checker::character_pattern(){
     if(symbol == true) {
         pattern += 8;
     }
-
+    
     return pattern;
 }
 
