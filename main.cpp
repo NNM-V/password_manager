@@ -8,9 +8,10 @@
 using namespace std;
 
 int main() {
-    cout << "*****************************" << endl;
-    cout << "*** Password Generator ***" << endl;
-    cout << "*****************************\n" << endl;
+    cout << "**************************************" << endl;
+    cout << "*** Password Generator and Checker ***" << endl;
+    cout << "**************************************" << endl;
+    cout << '\n';
 
     StringHandling string_handling;
     Generator generator;
@@ -19,7 +20,10 @@ int main() {
 
     // Output string based on selected option
     if(menu_num == 1) {
-        cout << "1: Password Generator\n" << endl;
+        cout << "**************************" << endl;
+        cout << "*** Password Generator ***" << endl;
+        cout << "**************************" << endl;
+        cout << '\n';
 
         // Get generating option from user input
         int generator_num = string_handling.ask_generator_option();
@@ -34,9 +38,12 @@ int main() {
             const string password = generator.generate_single_password(characters, length);
 
             // Output password
-            cout << "\n" << "==== Password generated!! ====\n" << endl;
-            cout << password << "\n" << endl;
-            cout << "===============================\n" << endl;
+            cout << "==== Password generated!! ====" << endl;
+            cout << '\n';
+            cout << password << endl;
+            cout << '\n';
+            cout << "===============================" << endl;
+            cout << '\n';
 
             Checker checker(password);
             // Calculate entropy
@@ -52,11 +59,13 @@ int main() {
             vector<string> passwords = generator.generate_multi_password(characters, length, passwords_num);
 
             // Output password
-            cout << "\n" << "==== Password generated!! ====\n" << endl;
+            cout << "\n" << "==== Password generated!! ====" << endl;
             for(const auto &password : passwords) {
-                cout << password << "\n" << endl;
+                cout << password << endl;
+                cout << '\n';
             }
-            cout << "===============================\n" << endl;
+            cout << "===============================" << endl;
+            cout << '\n';
 
             // Calculate entropy
             Checker checker(passwords[0]);
@@ -72,7 +81,10 @@ int main() {
             }
         }
     }else if(menu_num == 2) {
-        cout << "2: Password Strength Checker\n" << endl;
+        cout << "*********************************" << endl;
+        cout << "*** Password Strength Checker ***" << endl;
+        cout << "*********************************" << endl;
+        cout << '\n';
 
         string password = string_handling.ask_user_password();
         Checker_Zxcvbn zxcvbn(password);

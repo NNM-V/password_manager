@@ -81,26 +81,32 @@ double Checker::calculate_entropy(const int length){
 }
 
 void Checker::check_entropy(const double entropy) {
+    cout << "====== Password Strength ======" << endl;
+    cout << '\n';
     if(entropy >= 100){
-        cout << "Password strength: Very strong" << endl;
-        cout << "Entropy: " << entropy << " bit" << " (100 and up:Very strong 99-75:Strong 74-72:Weak 71-0: Weak)\n" <<endl;
+        cout << "Strength: Very strong" << endl;
+        cout << "Entropy: " << entropy << " bit" << " (100 and up:Very strong 99-75:Strong 74-72:Weak 71-0:Very Weak)" <<endl;
     }else if(entropy >= 75){
-        cout << "Password strength: Strong" << endl;
-        cout << "Entropy: " << entropy << " bit" << " (100 and up:Very strong 99-75:Strong 74-72:Weak 71-0: Weak)\n" <<endl;
+        cout << "Strength: Strong" << endl;
+        cout << "Entropy: " << entropy << " bit" << " (100 and up:Very strong 99-75:Strong 74-72:Weak 71-0:Very Weak)" <<endl;
     }else if(entropy >= 72){
-        cout << "Password strength: Weak" << endl;
-        cout << "Entropy: " << entropy << " bit" << " (100 and up:Very strong 99-75:Strong 74-72:Weak 71-0: Weak)\n" <<endl;
-        cout << "The password is weak. Entropy is recommended to be higher than 75 bit.\n" << endl;
+        cout << "Strength: Weak" << endl;
+        cout << "Entropy: " << entropy << " bit" << " (100 and up:Very strong 99-75:Strong 74-72:Weak 71-0:Very Weak)" <<endl;
+        cout << '\n';
+        cout << "The password is weak. Entropy is recommended to be higher than 75 bit." << endl;
     }else{
-        cout << "Password strength: Very weak" << endl;
-        cout << "Entropy: " << entropy << " bit" << " (100 and up:Very strong 99-75:Strong 74-72:Weak 71-0: Weak)\n" <<endl;
+        cout << "Strength:Very Weak" << endl;
+        cout << "Entropy: " << entropy << " bit" << " (100 and up:Very strong 99-75:Strong 74-72:Weak 71-0:Very Weak)" <<endl;
+        cout << '\n';
         cout << "The password is too weak and predictable. Please change the password." << endl;
-        cout << "Entropy is recommended to be higher than 75 bit.\n" << endl;
+        cout << "Entropy is recommended to be higher than 75 bit." << endl;
     }
 }
 
 void Checker::check_strength() {
     int password_len = password_.length();
+
+    cout << "\n" << endl;
     if(password_len < 15 || lower_ == false || upper_ == false || digits_ == false || symbols_ == false){
         cout << "Password " << "\"" << password_ << "\"" << " might be easily predicted by following reason:" << endl;
         // Check if the lower case is not used
@@ -122,7 +128,6 @@ void Checker::check_strength() {
         if (password_len < 15) {
             cout << "・Password is recommended to be longer than 15 characters" <<endl;
         }
-        cout << "\n" << endl;
     }
 
     return;

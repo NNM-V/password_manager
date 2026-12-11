@@ -19,7 +19,8 @@ pair<std::string, int> StringHandling::input_to_int() {
     try{
         num = stoi(input);
     }catch(...){
-        cout << "invalid input.\n" << endl;
+        cout << "invalid input." << endl;
+        cout << '\n';
         num = 0;
     }
 
@@ -44,7 +45,8 @@ bool StringHandling::check_yes_no(const std::string& message) {
             // Set character type usage to false
             yes = false;
         }else{
-            cout << "invalid input.\n" << endl;
+            cout << "invalid input." << endl;
+            cout << '\n';
         }
     }while(input.empty() || input != "Y" && input != "y" && input != "N" && input != "n");
 
@@ -65,7 +67,8 @@ int StringHandling::ask_menu_option() {
         menu = input;
         menu_num = input_to_num;
         if(menu_num != 1 && menu_num != 2) {
-            cout << "invalid input.\n" << endl;
+            cout << "invalid input." << endl;
+            cout << '\n';
         }
     }while(menu.empty() || (menu_num != 1 && menu_num != 2));
 
@@ -80,21 +83,26 @@ int StringHandling::ask_generator_option() {
     // Repeat while the user input is empty or when value is not 1 or 2
      do{
         cout << "Choose the generating option by typing in the number: " << endl;
-        cout << "1. Single generation" << "\n" << "2. Multiple generation" << endl;
+        cout << "1. Single generation 2. Multiple generation" << endl;
         //Get user input and convert input to string
         auto [input, input_to_num] = input_to_int();
         generator_input = input;
         generator_num = input_to_num;
         if(generator_num != 1 && generator_num != 2) {
-            cout << "invalid input.\n" << endl;
+            cout << "invalid input." << endl;
+            cout << '\n';
         }
     }while(generator_input.empty() || (generator_num != 1 && generator_num != 2));
 
     // Output string based on selected option
     if(generator_num == 1) {
-        cout << "1. Single generation\n" << endl;
+        cout << '\n';
+        cout << "1. Single generation" << endl;
+        cout << '\n';
     }else if(generator_num == 2) {
-        cout << "2. Multiple generation\n" << endl;
+        cout << '\n';
+        cout << "2. Multiple generation" << endl;
+        cout << '\n';
     }
 
     return generator_num;
@@ -108,18 +116,21 @@ int StringHandling::ask_length_option(){
     // Repeat while the user input is empty or while the input is out of range
     // Criteria for the length of password is based on National Institude of Standards and Technology
     do{
-        cout << "Input the desired password length (between 8-65 characters): "<<endl;
+        cout << "Input the desired password length (between 8-65 characters):"<<endl;
         //Get user input and convert input to string
         auto [input, input_to_num] = input_to_int();
         length_input = input;
         length = input_to_num;
         if(length < 8 || length > 65) {
-            cout << "invalid input.\n" << endl;
+            cout << "invalid input." << endl;
+            cout << '\n';
         }
     }while(length_input.empty() || (length < 8 || length > 65) );
     
     // Output string based on selected length
-    cout << "Length of password: " << length << "\n" << endl;
+    cout << '\n';
+    cout << "Length of password: " << length << endl;
+    cout << '\n';
 
     return length;
 }
@@ -131,13 +142,14 @@ int StringHandling::ask_multipe_generator_option(){
 
     // Repeat while the user input is empty or while the input is out of range
     do{
-        cout << "Input the number of passwords to generate between 1-10: "<<endl;
+        cout << "Input the number of passwords to generate between 1-10:"<< endl;
         //Get user input and convert input to string
         auto [input, input_to_num] = input_to_int();
         passwords_input = input;
         passwords_num = input_to_num;
         if(passwords_num <= 0 || passwords_num > 10) {
-            cout << "invalid input.\n" << endl;
+            cout << "invalid input." << endl;
+            cout << '\n';
         }
     }while(passwords_input.empty() || (passwords_num <= 0 || passwords_num > 10) );
 
@@ -177,6 +189,7 @@ string StringHandling::ask_character_usage(){
             characters.clear();
             continue;
         }else{
+            cout << '\n';
             break;
         }
     }
@@ -190,10 +203,15 @@ string StringHandling::ask_user_password() {
 
     // Repeat while the user input is empty or while the input is out of range
     do{
-        cout << "Input your password you desire to check"<<endl;
+        cout << "Input your password you desire to check:"<< endl;
         //Get user input and convert input to string
         getline(cin, input);
     }while(input.empty());
+
+    // Output password
+    cout << '\n';
+    cout << "Check password: " << input << endl;
+    cout << '\n';
 
     return input;
 }
