@@ -27,10 +27,9 @@ class Checker {
         bool upper_usage();
         bool digits_usage();
         bool symbols_usage();
-        void usage();
         int character_pattern();
         double calculate_entropy(const int& length);
-        void check_entropy();
+        void check_entropy(const double entropy);
         void check_strength();
 };
 

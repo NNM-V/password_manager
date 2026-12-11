@@ -1,6 +1,7 @@
 #include "string_handling.h"
 #include "generator.h"
 #include "checker.h"
+#include "checker_zxcvbn.h"
 
 #include <iostream>
 
@@ -39,7 +40,8 @@ int main() {
 
             Checker checker(password);
             // Calculate entropy
-            checker.check_entropy();
+            double d = checker.calculate_entropy(length);
+            checker.check_entropy(d);
             // Check the strength of the password and output string if there is any warning or caution
             checker.check_strength();
         }else if(generator_num == 2) {
@@ -59,7 +61,8 @@ int main() {
             // Calculate entropy
             Checker checker(passwords[0]);
             // Calculate entropy
-            checker.check_entropy();
+            double d = checker.calculate_entropy(length);
+            checker.check_entropy(d);
 
             // Check the strength of the password and output string if there is any warning or caution
             for(const auto &password : passwords) {
@@ -72,12 +75,11 @@ int main() {
         cout << "2: Password Strength Checker\n" << endl;
 
         string password = string_handling.ask_user_password();
-
-        Checker checker(password);
-        // Calculate entropy
-        checker.check_entropy();
-        // Check the strength of the password and output string if there is any warning or caution
-        checker.check_strength();
+        Checker_Zxcvbn zxcvbn(password);
+         // Check the strength of the password and output string if there is any warning or caution
+        zxcvbn.check_zxcbn_dict();
+        // Check the strength against crack time
+        zxcvbn.check_zxcbn_crack();
     }
 
     return 0;

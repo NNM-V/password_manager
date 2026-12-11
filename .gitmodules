@@ -1,0 +1,3 @@
+[submodule "submodules/zxcvbn-c"]
+	path = submodules/zxcvbn-c
+	url = https://github.com/tsyrogit/zxcvbn-c.git
