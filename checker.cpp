@@ -73,7 +73,7 @@ int Checker::character_pattern(){
     return pattern;
 }
 
-double Checker::calculate_entropy(const int& length){
+double Checker::calculate_entropy(const int length){
     int pattern = character_pattern(); 
     double entropy = log2(pattern) * length;
     
