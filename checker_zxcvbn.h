@@ -1,7 +1,7 @@
 #ifndef PASSWORDCHECKER_CHECKERZXCVBN_H_
 #define PASSWORDCHECKER_CHECKERZXCVBN_H_
 
-#include "zxcvbn-c/zxcvbn.h"
+#include "submodules/zxcvbn-c/zxcvbn.h"
 
 #include <string>
 

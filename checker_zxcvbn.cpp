@@ -1,4 +1,5 @@
 #include "checker_zxcvbn.h"
+#include "submodules/zxcvbn-c/zxcvbn.h"
 #include "checker.h"
 
 #include <iostream>
