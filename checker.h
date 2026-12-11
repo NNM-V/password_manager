@@ -12,17 +12,12 @@ class Checker {
         bool symbols_;
     public:
         Checker() = default;
-        Checker(std::string password): 
-                    password_(password),
-                    lower_(false),
-                    upper_(false),
-                    digits_(false),
-                    symbols_(false){
-                        lower_usage();
-                        upper_usage();
-                        digits_usage();
-                        symbols_usage();
-                    };
+        Checker(std::string password): password_(password), lower_(false), upper_(false), digits_(false), symbols_(false) {
+            lower_usage();
+            upper_usage();
+            digits_usage();
+            symbols_usage();
+        };
         bool lower_usage();
         bool upper_usage();
         bool digits_usage();
